@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioLatih Friends — KSSM Multi-Subject Hub (V16)</title>
+<style>
+:root{--ink:#17233b;--muted:#64748b;--bg:#f4f7fb;--card:#fff;--line:#e5eaf2;--blue:#3157c8;--pale:#edf2ff;--green:#16835d;--amber:#b45309;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#203d91,#5378df);color:white;padding:24px 18px 28px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}header .wrap{padding:0 4px}
+.brand{font-weight:800;letter-spacing:.2px;font-size:22px;cursor:pointer;user-select:none}.tag{opacity:.88;font-size:12px;letter-spacing:1.3px;margin-top:3px}
+h1{font-size:clamp(25px,5vw,36px);margin:17px 0 4px}.sub{opacity:.9;margin:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{background:#ffffff20;border:1px solid #ffffff35;padding:8px 12px;border-radius:12px;font-size:13px}
+main{display:grid;grid-template-columns:280px 1fr;gap:18px;padding-top:20px;padding-bottom:40px}
+.panel,.content{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #17233b08}
+.panel{padding:16px;height:max-content}.content{padding:clamp(16px,3vw,26px);min-height:460px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:14px 0 8px}.small{color:var(--muted);font-size:13px}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:white;color:var(--ink);margin:6px 0 12px}
+.tabs{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}.tab,button{border:0;border-radius:10px;padding:10px 13px;font:600 14px system-ui;cursor:pointer}
+.tab{background:#f0f3f9;color:var(--muted);flex:1;min-width:64px}.tab.active{background:var(--pale);color:var(--blue)}
+.lesson-list{display:grid;gap:6px;max-height:480px;overflow:auto}.lesson{width:100%;text-align:left;background:white;color:var(--ink);border:1px solid transparent;padding:9px 10px;border-radius:9px;font-weight:500}
+.lesson:hover,.lesson.active{background:var(--pale);border-color:#d6e0ff;color:var(--blue)}
+.lesson small{display:block;color:var(--muted);font-size:11px}
+.primary{background:var(--blue);color:white}.secondary{background:#eef2f8;color:var(--ink)}.danger{background:#fef3f2;color:var(--red)}
+.pill{display:inline-block;background:#edf2ff;color:var(--blue);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700}
+.pill.green{background:#effaf5;color:var(--green)}.pill.amber{background:#fef3c7;color:var(--amber)}
+.question{border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.options{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px;min-height:40px}.option{display:block;width:100%;text-align:left;background:#f7f9fc;border:1px solid var(--line);color:var(--ink);font-weight:600;padding:13px 14px;min-height:46px}
+.option.selected{border-color:var(--blue);background:var(--pale)}.option.correct{border-color:#72c5a2;background:#effaf5}.option.wrong{border-color:#e7a1a1;background:#fff3f3}
+.feedback{padding:12px;border-radius:10px;margin-top:12px;background:#f1f5f9}.feedback.good{background:#effaf5;color:#126344}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:10px 0 16px}.bar{height:100%;background:var(--green);width:0;transition:width .3s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 24px}
+.account{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:0 0 12px;font-size:13px;flex-wrap:wrap}
+.account button{padding:7px 10px;font-size:12px}
+.welcome{position:fixed;inset:0;background:#f4f7fb;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
+.welcome-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #17233b18;padding:24px;width:min(100%,420px)}
+.welcome-card h2{font-size:24px;margin:0 0 8px}.welcome-card p{color:var(--muted);font-size:14px}
+.welcome-card .primary{width:100%}
+.privacy-note{font-size:12px;color:var(--muted);background:#f5f7fb;padding:10px;border-radius:10px;margin-top:12px}
+.xp-bar{display:flex;align-items:center;gap:10px;background:#edf2ff;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:13px}
+.xp-track{flex:1;height:10px;background:#d6e0ff;border-radius:99px;overflow:hidden}
+.xp-fill{height:100%;background:var(--blue);width:0;transition:width .3s}
+.subject-bar{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.3);border-radius:14px;padding:10px 12px;margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.subject-bar label{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.subject-bar select{margin:0;width:auto;min-width:190px;flex:1;padding:8px 12px;border-radius:9px;border:0;font-weight:600;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+th{background:#f7f9fc;font-weight:700}
+@media(max-width:760px){main{grid-template-columns:1fr}.lesson-list{max-height:250px}.panel{order:1}.content{order:2}}
+</style></head>
+<body>
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="brand" id="privateAccessTrigger" onclick="revealPrivateAccess()" title="BioLatih Friends">✳ BioLatih Friends</div>
+    <h2>Welcome to KSSM Practice Hub</h2>
+    <p>Select your account type and enter the password provided to you.</p>
+    <label for="accessRole"><strong>Access level</strong></label>
+    <select id="accessRole" onchange="updateLoginFields()">
+      <option value="student">Level 1 — Student</option>
+      <option value="teacher" id="teacherOption" hidden>Level 2 — Teacher</option>
+      <option value="admin" id="privateAdminOption" hidden>Level 3 — Hegaa Only</option>
+      <option value="owner" id="privateOwnerOption" hidden>Level 4 — KaiBoon Only</option>
+    </select>
+    <div id="studentNameWrap">
+      <label for="studentName"><strong>Your name or nickname</strong></label>
+      <input id="studentName" type="text" maxlength="40" autocomplete="nickname" placeholder="Enter your name" onkeydown="if(event.key==='Enter') enterPractice()">
+    </div>
+    <label for="accessPassword"><strong id="passwordLabel">Student password</strong></label>
+    <input id="accessPassword" type="password" autocomplete="current-password" placeholder="Enter password" onkeydown="if(event.key==='Enter') enterPractice()">
+    <p id="loginError" class="small" role="alert" style="display:none;color:#b42318">That password is not correct. Please try again.</p>
+    <button class="primary" onclick="enterPractice()">Enter BioLatih Friends</button>
+    <div class="privacy-note">BioLatih Friends V16 · KSSM Multi-Subject Edition · Local browser storage prototype. Student records are visible to Teacher (Level 2) and Private Staff. Private staff records are hidden from Level 1 and Level 2.</div>
+  </div>
+</div>
+
+<header><div class="wrap">
+<div class="account">
+  <span id="helloUser">Student practice</span>
+  <span class="pill" id="headerXpBadge">0 XP</span>
+  <button class="secondary" onclick="changeUser()">Switch account / lock</button>
+</div>
+<div class="brand">✳ BioLatih Friends</div><div class="tag" id="siteTagline">KSSM MALAYSIA · MULTI-SUBJECT HUB · V15</div>
+<h1 id="siteHeadline">Learn KSSM subjects, one lesson at a time.</h1><p class="sub">An independent, student-made revision space for Biology, Physics, Chemistry, History, Mathematics &amp; Science.</p>
+<div class="subject-bar">
+  <label for="subjectSelect">Active Subject:</label>
+  <select id="subjectSelect" onchange="setSubject(this.value)">
+    <option value="biology">Biology (Form 4–5)</option>
+    <option value="physics">Physics (Form 4–5)</option>
+    <option value="chemistry">Chemistry (Form 4–5)</option>
+    <option value="history">History / Sejarah (Form 2–5)</option>
+    <option value="math">Mathematics (Form 1–5)</option>
+    <option value="science">Science (Form 2–5)</option>
+  </select>
+</div>
+<div class="stats">
+  <span class="stat" id="activeSubjectStat">6 KSSM subjects</span>
+  <span class="stat" id="totalQStat">Fast single-file hub</span>
+  <span class="stat">XP &amp; Rewards</span>
+  <span class="stat">Instant feedback</span>
+</div>
+</div></header>
+
+<noscript><div style="margin:12px auto;max-width:1080px;padding:14px 18px;background:#fff4d6;color:#704b00;border:1px solid #edcf83;border-radius:12px">Interactive practice needs JavaScript enabled. Open this HTML file in Google Chrome or another full browser.</div></noscript>
+
+<section id="staffPortal" class="wrap" style="display:none;padding-top:18px">
+  <div class="content">
+    <div class="row">
+      <h2 id="staffTitle">Staff portal</h2>
+      <span class="pill" id="staffRoleBadge">STAFF</span>
+    </div>
+    <p id="staffDescription" class="small"></p>
+
+    <div id="teacherTools" style="display:none">
+      <h3>Student Activity Records (Level 1 Only)</h3>
+      <p class="small">View recorded activity from Level 1 students on this device or import a student's exported JSON file. Level 3 and Level 4 private records are never shown here.</p>
+      <div class="row" style="margin-bottom:8px">
+        <button class="secondary" onclick="renderRecordsTable('teacher')">Refresh Student Records</button>
+        <input id="staffProgressImport" type="file" accept="application/json,.json" style="width:auto;margin:0" onchange="importStaffProgress(event)">
+      </div>
+      <div id="staffImportSummary" aria-live="polite"></div>
+      <div id="teacherRecordsBox"></div>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div id="teacherCustomQMount"></div>
+    </div>
+
+    <div id="privateStaffTools" style="display:none">
+      <div class="tabs">
+        <button class="tab active" onclick="showAdminTab('records', this)">Records</button>
+        <button class="tab" onclick="showAdminTab('questions', this)">Questions</button>
+        <button class="tab" onclick="showAdminTab('rewards', this)">XP &amp; Rewards</button>
+        <button class="tab" onclick="showAdminTab('updatelog', this)">Update Log</button>
+        <button class="tab" onclick="showAdminTab('users', this)">Users &amp; Passwords</button>
+        <button class="tab" onclick="showAdminTab('settings', this)">Settings</button>
+      </div>
+
+      <div id="tab-records" class="admin-tab">
+        <h3>Activity Records</h3>
+        <p class="small" id="recordsScopeNote"></p>
+        <button class="secondary" onclick="renderRecordsTable(activeRole)">Refresh Records</button>
+        <button class="danger" onclick="clearAllRecords()">Clear Local Records</button>
+        <div id="adminRecordsBox"></div>
+      </div>
+
+      <div id="tab-questions" class="admin-tab" style="display:none">
+        <div id="privateCustomQMount"></div>
+      </div>
+
+      <div id="tab-updatelog" class="admin-tab" style="display:none">
+        <h3>Update Log Manager (Level 3 &amp; 4)</h3>
+        <p class="small">Post version notes or subject updates so students and staff can see what changed.</p>
+        <div class="row">
+          <div style="flex:1;min-width:130px"><label class="small">Version / Tag</label><input id="logVersion" type="text" placeholder="e.g. V16.1" value="V16"></div>
+          <div style="flex:2;min-width:180px"><label class="small">Update Title</label><input id="logTitle" type="text" placeholder="e.g. Added Form 4 Chemistry &amp; Physics sets"></div>
+        </div>
+        <label class="small">Update Details</label>
+        <textarea id="logNotes" rows="2" placeholder="Describe what was added or fixed..."></textarea>
+        <button class="primary" onclick="addUpdateLogEntry()">Post Update Log</button>
+        <p class="small" id="logStatus"></p>
+        <div id="adminUpdateLogList"></div>
+      </div>
+
+      <div id="tab-users" class="admin-tab" style="display:none">
+        <h3>Manage Passwords (Saved in this browser)</h3>
+        <label class="small">Level 1 — Student Password</label><input id="pwdStudent" type="text">
+        <label class="small">Level 2 — Teacher Password</label><input id="pwdTeacher" type="text">
+        <label class="small">Level 3 — Hegaa Only Password</label><input id="pwdAdmin" type="text">
+        <label class="small">Level 4 — KaiBoon Only Password</label><input id="pwdOwner" type="text">
+        <button class="primary" onclick="savePasswords()">Save Passwords</button>
+        <p class="small" id="pwdStatus"></p>
+      </div>
+
+      <div id="tab-rewards" class="admin-tab" style="display:none">
+        <h3>XP &amp; Reward Thresholds</h3>
+        <label class="small">XP per correct answer</label><input id="xpCorrectInput" type="number" min="1" value="20">
+        <label class="small">XP per attempt (wrong answer)</label><input id="xpAttemptInput" type="number" min="0" value="5">
+        <label class="small">Reward milestone (XP needed per badge)</label><input id="xpMilestoneInput" type="number" min="10" value="100">
+        <button class="primary" onclick="saveRewardSettings()">Save Reward Settings</button>
+        <p class="small" id="rewardStatus"></p>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <h3>Custom XP Rewards (Level 3 &amp; 4 Only)</h3>
+        <p class="small">Create custom rewards that unlock when a user reaches a specific XP amount. Choose who receives each reward.</p>
+        <div class="row">
+          <div style="flex:1;min-width:120px"><label class="small">Required XP</label><input id="crXp" type="number" min="1" placeholder="e.g. 200"></div>
+          <div style="flex:2;min-width:180px"><label class="small">Reward Name / Message</label><input id="crName" type="text" placeholder="e.g. KSSM Champion Badge"></div>
+        </div>
+        <label class="small">Who gets this reward?</label>
+        <select id="crTarget">
+          <option value="student">Level 1 Only (Students)</option>
+          <option value="private">Level 3 &amp; 4 Only (Hegaa Only &amp; KaiBoon Only)</option>
+          <option value="both">Both (Level 1 + Level 3 &amp; 4)</option>
+        </select>
+        <button class="primary" onclick="addCustomReward()">Add Custom Reward</button>
+        <p class="small" id="crStatus"></p>
+        <div id="customRewardsList"></div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <h3>XP Adjustment (Level 3 &amp; 4 Only)</h3>
+        <p class="small">Add or deduct XP for your active session or a specific saved user record in this browser.</p>
+        <div class="row">
+          <div style="flex:1;min-width:140px"><label class="small">Target User (blank = current user)</label><input id="xpAdjUser" type="text" placeholder="e.g. Ali or leave blank"></div>
+          <div style="flex:1;min-width:120px"><label class="small">XP Delta (+/-)</label><input id="xpAdjDelta" type="number" step="1" value="50"></div>
+          <div style="flex:2;min-width:150px"><label class="small">Reason</label><input id="xpAdjReason" type="text" placeholder="e.g. Bonus revision / manual fix"></div>
+        </div>
+        <button class="primary" onclick="applyXpAdjustment()">Apply XP Adjustment</button>
+        <p class="small" id="xpAdjStatus"></p>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <h3>Custom Reward for Completing 1 Form of a Subject</h3>
+        <p class="small">Reward users when they answer every chapter in a specific Subject + Form.</p>
+        <div class="row">
+          <div style="flex:1;min-width:140px"><label class="small">Subject</label>
+            <select id="fcrSubject">
+              <option value="any">Any Subject</option>
+              <option value="biology">Biology</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="history">History</option>
+              <option value="math">Mathematics</option>
+              <option value="science">Science</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:110px"><label class="small">Form</label>
+            <select id="fcrForm">
+              <option value="1">Form 1</option>
+              <option value="2">Form 2</option>
+              <option value="3">Form 3</option>
+              <option value="4" selected>Form 4</option>
+              <option value="5">Form 5</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:110px"><label class="small">Bonus XP</label><input id="fcrBonusXp" type="number" min="0" value="50"></div>
+        </div>
+        <label class="small">Completion Reward Name</label><input id="fcrName" type="text" placeholder="e.g. Form 4 Finisher Badge">
+        <button class="primary" onclick="addFormCompletionReward()">Save Form Completion Reward</button>
+        <p class="small" id="fcrStatus"></p>
+        <div id="formCompletionRewardsList"></div>
+      </div>
+
+      <div id="tab-settings" class="admin-tab" style="display:none">
+        <h3>Website Settings</h3>
+        <label class="small">Header Headline</label><input id="setHeadline" type="text">
+        <label class="small">Header Tagline</label><input id="setTagline" type="text">
+        <button class="primary" onclick="saveSiteSettings()">Save Settings</button>
+        <p class="small" id="setStatus"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="practiceMain">
+<aside class="panel">
+<h2>Choose a lesson</h2>
+<div class="tabs" id="formTabs"></div>
+<div class="lesson-list" id="lessons"></div>
+</aside>
+<section class="content">
+<div class="row"><span class="pill" id="formLabel">BIOLOGY · FORM 4</span><span class="pill amber" id="sourceTag">KSSM Practice</span><span class="small" id="count">Question 1</span></div>
+<div class="xp-bar">
+  <strong>XP: <span id="xpVal">0</span></strong>
+  <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+  <span id="rewardBadge" class="pill green">Starter</span>
+</div>
+<div id="unlockedRewardsBox" class="small" style="margin:6px 0 10px"></div>
+<div id="formCompletionBox" class="small" style="margin:4px 0 10px"></div>
+<details style="margin:8px 0 12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f8faff">
+  <summary style="cursor:pointer;font-weight:700;font-size:13px;color:var(--blue)">📋 Update Log &amp; Subject/Form Rewards</summary>
+  <div id="updateLogDisplay" style="margin-top:8px"></div>
+</details>
+<div class="row" style="margin:10px 0 4px;flex-wrap:wrap">
+  <span class="small">Session score: <strong id="score">0 / 0</strong></span>
+  <div style="display:flex;gap:7px;flex-wrap:wrap">
+    <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="startMixed()">Mixed practice</button>
+    <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="exportMyProgress()">Export my progress</button>
+    <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="document.getElementById('progressImport').click()">Import progress file</button>
+    <input id="progressImport" type="file" accept="application/json,.json" style="display:none" onchange="importProgressFile(event)">
+  </div>
+</div>
+<div id="importSummary" class="small" aria-live="polite"></div>
+<h2 id="lessonTitle" style="margin-top:12px">Introduction to Biology and Laboratory Rules</h2>
+<p class="small" id="lessonDesc">Choose a lesson to begin your practice.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="question">
+<div class="small">PRACTICE QUESTION · SELECT ONE ANSWER</div>
+<h3 id="qtext">Which statement best describes biology?</h3>
+<div class="options" id="options"></div>
+<div id="feedback" aria-live="polite"></div>
+</div>
+<div class="row"><button class="secondary" onclick="resetQuestion()">Try again</button><button class="primary" onclick="nextQuestion()">Next question →</button></div>
+<p class="small" style="margin-top:18px">BioLatih Friends V16 · KSSM Multi-Subject Hub. Progress and XP are saved locally in this browser.</p>
+</section></main>
+<footer>BioLatih Friends V16 · Independent student revision website · Not affiliated with any tuition centre or school.</footer>
+
+      <div id="customQuestionCreatorBox">
+        <h3>Custom Question Creator (Levels 2, 3 &amp; 4)</h3>
+        <div class="row">
+          <div style="flex:1;min-width:140px"><label class="small">Subject</label>
+            <select id="newQSubject">
+              <option value="biology">Biology</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="history">History</option>
+              <option value="math">Mathematics</option>
+              <option value="science">Science</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:110px"><label class="small">Form</label>
+            <select id="newQForm">
+              <option value="1">Form 1</option>
+              <option value="2">Form 2</option>
+              <option value="3">Form 3</option>
+              <option value="4" selected>Form 4</option>
+              <option value="5">Form 5</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:150px"><label class="small">Source Tag</label><input id="newQTag" type="text" placeholder="e.g. KSSM Trial" value="KSSM Practice"></div>
+        </div>
+        <label class="small">Question text</label><input id="newQText" type="text" placeholder="Enter question...">
+        <div class="row">
+          <input id="newOpt0" placeholder="Option A" style="flex:1;min-width:140px">
+          <input id="newOpt1" placeholder="Option B" style="flex:1;min-width:140px">
+        </div>
+        <div class="row">
+          <input id="newOpt2" placeholder="Option C" style="flex:1;min-width:140px">
+          <input id="newOpt3" placeholder="Option D" style="flex:1;min-width:140px">
+        </div>
+        <div class="row">
+          <div style="flex:1"><label class="small">Correct Option</label><select id="newQCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+          <div style="flex:2"><label class="small">Explanation</label><input id="newQWhy" type="text" placeholder="Why is this correct?"></div>
+        </div>
+        <button class="primary" onclick="addCustomQuestion()">Save Question</button>
+        <p class="small" id="customQStatus"></p>
+        <div id="customQuestionsList"></div>
+      </div>
+<script>
+const subjectNames = {
+  biology: 'Biology',
+  physics: 'Physics',
+  chemistry: 'Chemistry',
+  history: 'History (Sejarah)',
+  math: 'Mathematics',
+  science: 'Science'
+};
+
+const subjectsData = {
+  biology: {
+    4:[
+      ["Introduction to Biology and Laboratory Rules","The study of living things and safe scientific practice.","Which statement best describes biology?",["The study of living organisms","The study of rocks and minerals","The study of planets","The study of chemical elements"],0,"Biology is the scientific study of living organisms and life processes."],
+      ["Cell Biology and Organisation","Cells, tissues, organs and organ systems.","Which level of organisation is made up of similar cells working together?",["Organ","Tissue","Organ system","Organism"],1,"A tissue consists of a group of similar cells working together to perform a function."],
+      ["Movement of Substances Across a Plasma Membrane","Diffusion, osmosis and active transport.","Which process is the net movement of water through a selectively permeable membrane?",["Diffusion","Osmosis","Active transport","Transpiration"],1,"Osmosis is the net movement of water molecules through a selectively permeable membrane from higher water potential to lower water potential."],
+      ["Chemical Composition in a Cell","Water, carbohydrates, proteins, lipids and nucleic acids.","Which element is present in all organic compounds?",["Carbon","Sodium","Calcium","Iron"],0,"Organic compounds contain carbon, usually bonded with hydrogen and other elements."],
+      ["Metabolism and Enzymes","Enzyme action and factors affecting enzyme activity.","What is the main role of an enzyme in a biochemical reaction?",["Increase activation energy","Act as a biological catalyst","Become the final product","Stop all chemical reactions"],1,"Enzymes are biological catalysts that speed up reactions by lowering activation energy."],
+      ["Cell Division","Mitosis and meiosis.","Which process produces two genetically identical daughter cells?",["Meiosis","Mitosis","Fertilisation","Mutation"],1,"Mitosis produces two daughter cells that are genetically identical to the parent cell."],
+      ["Cellular Respiration","Energy release in cells.","Which molecule is the main energy currency used by cells?",["DNA","ATP","Starch","Cellulose"],1,"ATP stores and transfers usable energy for cellular activities."],
+      ["Respiratory Systems in Humans and Animals","Gas exchange and respiratory adaptations.","Where does gas exchange occur in human lungs?",["Trachea","Bronchi","Alveoli","Larynx"],2,"Alveoli have thin walls and a large surface area for efficient gas exchange."],
+      ["Nutrition and Digestive System in Humans","Digestion, absorption and assimilation.","Which enzyme breaks down starch into maltose?",["Amylase","Lipase","Pepsin","Trypsin"],0,"Amylase catalyses the breakdown of starch into maltose."],
+      ["Transport in Humans and Animals","Blood, blood vessels and circulation.","Which blood component transports oxygen?",["Platelets","Red blood cells","Plasma proteins only","White blood cells"],1,"Red blood cells contain haemoglobin, which binds and transports oxygen."],
+      ["Immunity in Humans","Body defence and immune responses.","Which cells are mainly responsible for producing antibodies?",["Red blood cells","Platelets","B lymphocytes","Muscle cells"],2,"B lymphocytes can differentiate into plasma cells that secrete antibodies."],
+      ["Coordination and Response in Humans","Nervous and endocrine coordination.","Which structure is the basic functional unit of the nervous system?",["Neuron","Alveolus","Nephron","Villus"],0,"A neuron is a specialised cell that transmits nerve impulses."],
+      ["Homeostasis and the Human Urinary System","Internal balance and urine formation.","Which organ filters blood to produce urine?",["Liver","Kidney","Lung","Pancreas"],1,"The kidneys filter blood and regulate water and ion balance."],
+      ["Support and Movement in Humans and Animals","Skeleton, joints and muscles.","What connects a muscle to a bone?",["Ligament","Tendon","Cartilage","Synovial fluid"],1,"A tendon connects muscle to bone."],
+      ["Sexual Reproduction, Development and Growth in Humans and Animals","Reproduction, development and growth.","Where does fertilisation normally occur in humans?",["Uterus","Oviduct","Vagina","Cervix"],1,"Fertilisation normally occurs in the oviduct (Fallopian tube)."]
+    ],
+    5:[
+      ["Organisation of Plant Tissues and Growth","Plant tissues, meristems and growth.","Which tissue is responsible for plant growth in length?",["Meristem","Epidermis","Xylem vessel","Phloem"],0,"Apical meristems at root and shoot tips enable primary growth in length."],
+      ["Leaf Structure and Function","Leaf adaptations and photosynthesis.","Which leaf tissue contains many chloroplasts for photosynthesis?",["Palisade mesophyll","Upper epidermis only","Xylem","Guard cell wall"],0,"Palisade mesophyll cells contain many chloroplasts and are a major site of photosynthesis."],
+      ["Nutrition in Plants","Photosynthesis and mineral nutrition.","Which gas is used by plants during photosynthesis?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2,"Plants use carbon dioxide and water to produce glucose during photosynthesis."],
+      ["Transport in Plants","Transport of water, minerals and organic substances.","Which tissue transports water and mineral salts from roots?",["Phloem","Xylem","Epidermis","Cambium"],1,"Xylem transports water and mineral salts mainly from roots towards the leaves."],
+      ["Response in Plants","Plant hormones and tropisms.","A shoot bending towards light is an example of:",["Geotropism","Phototropism","Hydrotropism","Thigmotropism"],1,"Phototropism is a growth response to light."],
+      ["Sexual Reproduction in Flowering Plants","Flower structures, pollination and fertilisation.","Which flower part receives pollen grains?",["Anther","Stigma","Ovary","Filament"],1,"The stigma is the receptive surface where pollen grains land."],
+      ["Adaptations of Plants in Different Habitats","Plant adaptations to environmental conditions.","A plant adapted to dry conditions is called a:",["Hydrophyte","Xerophyte","Mesophyte","Halophyte"],1,"Xerophytes have adaptations that help reduce water loss in dry habitats."],
+      ["Biodiversity","Classification and importance of biodiversity.","What does biodiversity describe?",["Variety of life","Only the number of trees","Weather patterns","Soil acidity"],0,"Biodiversity refers to the variety of living organisms at different levels."],
+      ["Ecosystem","Interactions, energy flow and ecological relationships.","Which organisms form the first trophic level in most ecosystems?",["Primary consumers","Producers","Secondary consumers","Decomposers only"],1,"Producers capture energy, usually from sunlight, and form the first trophic level."],
+      ["Environmental Sustainability","Conservation and sustainable practices.","Which action best supports sustainable resource use?",["Wasting clean water","Reducing and reusing materials","Destroying habitats","Increasing single-use waste"],1,"Reducing and reusing materials helps conserve resources and reduce waste."],
+      ["Inheritance","Genes, chromosomes and inheritance patterns.","What is the basic unit of inheritance?",["Gene","Tissue","Organ","Enzyme"],0,"A gene is a DNA sequence that contributes to an inherited characteristic."],
+      ["Variation","Continuous and discontinuous variation.","Which is an example of discontinuous variation in humans?",["Height","Body mass","Blood group","Hand span"],2,"Blood groups fall into distinct categories, making them an example of discontinuous variation."],
+      ["Genetic Technology","Applications and considerations of genetic technology.","What is genetic engineering?",["Changing an organism's genetic material using technology","Measuring an organism's height","Classifying organisms by habitat","Observing cells with a microscope"],0,"Genetic engineering involves modifying genetic material using biotechnology."]
+    ]
+  },
+  physics: {
+    4: [
+      ["Measurement", "Physical quantities, scientific notation, prefixes, and scalar vs. vector quantities.", "Which physical quantity is a vector quantity?", ["Mass", "Temperature", "Displacement", "Time"], 2, "Displacement has both magnitude and direction, whereas mass, temperature, and time are scalar quantities."],
+      ["Measurement", "Vernier calipers, micrometer screw gauges, and errors in measurement.", "What is the smallest division (precision) of a standard micrometer screw gauge?", ["0.1 cm", "0.01 cm", "0.01 mm", "0.001 mm"], 2, "A standard micrometer screw gauge measures length up to 0.01 mm."],
+      ["Force and Motion I", "Distance, displacement, speed, velocity, acceleration, and equations of linear motion.", "An object accelerates uniformly from rest to 12 m s⁻¹ in 4 s. What is its acceleration?", ["2 m s⁻²", "3 m s⁻²", "8 m s⁻²", "48 m s⁻²"], 1, "Acceleration a = (v - u) / t = (12 - 0) / 4 = 3 m s⁻²."],
+      ["Force and Motion I", "Ticker tape charts, motion graphs, and free fall.", "On a velocity-time graph, what does the gradient represent?", ["Displacement", "Acceleration", "Momentum", "Impulse"], 1, "The gradient (slope) of a velocity-time graph equals acceleration."],
+      ["Gravitation", "Newton's Universal Law of Gravitation, gravitational field strength, and satellites.", "What provides the centripetal force for a satellite orbiting Earth in a circular path?", ["Air resistance", "Gravitational force between Earth and the satellite", "Magnetic force", "Thrust from the satellite engine"], 1, "Earth's gravitational attraction acts as the centripetal force keeping the satellite in orbit."],
+      ["Gravitation", "Kepler's laws and escape velocity.", "According to Kepler's third law, T² is directly proportional to:", ["Orbital radius r", "r²", "r³", "1 / r³"], 2, "Kepler's third law states that the square of the orbital period is proportional to the cube of the semi-major axis (T² ∝ r³)."],
+      ["Heat", "Thermal equilibrium, specific heat capacity, and specific latent heat.", "How much heat energy is needed to raise the temperature of 2 kg of water by 5 °C? (c = 4200 J kg⁻¹ °C⁻¹)", ["8,400 J", "21,000 J", "42,000 J", "84,000 J"], 2, "Q = mcΔθ = 2 × 4200 × 5 = 42,000 J."],
+      ["Heat", "Gas laws: Boyle's law, Charles's law, and Gay-Lussac's law.", "At constant temperature, if the volume of a fixed mass of gas is halved, its pressure:", ["Is halved", "Remains unchanged", "Is doubled", "Becomes four times larger"], 2, "By Boyle's law (P₁V₁ = P₂V₂ at constant T), halving volume doubles pressure."],
+      ["Waves", "Transverse and longitudinal waves, damping, resonance, reflection, refraction, diffraction, and interference.", "Which wave property does NOT change when a wave undergoes refraction?", ["Speed", "Wavelength", "Frequency", "Direction of propagation"], 2, "Frequency is determined by the source and stays constant during refraction."],
+      ["Waves", "Electromagnetic spectrum and sound waves.", "Which electromagnetic wave has the shortest wavelength?", ["Radio waves", "Infrared", "Ultraviolet", "Gamma rays"], 3, "Gamma rays sit at the high-frequency, shortest-wavelength end of the electromagnetic spectrum."],
+      ["Light and Optics", "Refraction, total internal reflection, lenses, and optical instruments.", "Total internal reflection occurs when light travels from:", ["Air to glass at any angle", "Glass to air with angle of incidence greater than critical angle", "Water to diamond at any angle", "Air to water with angle of incidence equal to 0°"], 1, "Light must travel from an optically denser to a less dense medium with incidence angle > critical angle."],
+      ["Light and Optics", "Convex and concave lenses and magnification.", "Which lens always forms a virtual, upright, and diminished image for a real object?", ["Convex lens", "Concave lens", "Biconvex magnifying lens", "Projection lens"], 1, "A diverging (concave) lens always produces a virtual, upright, smaller image."]
+    ],
+    5: [
+      ["Force and Motion II", "Resultant force, resolution of forces, equilibrium, and elasticity.", "Two forces of 6 N and 8 N act at right angles (90°) to each other. What is the magnitude of their resultant force?", ["2 N", "10 N", "14 N", "48 N"], 1, "Using Pythagoras' theorem: √(6² + 8²) = √(36 + 64) = √100 = 10 N."],
+      ["Force and Motion II", "Elasticity and Hooke's law.", "What does the gradient of a force-extension graph within the elastic limit represent?", ["Elastic potential energy", "Spring constant k", "Work done", "Stress"], 1, "Since F = kx, the gradient F / x equals the spring constant k."],
+      ["Pressure", "Pressure in liquids, atmospheric pressure, Pascal's principle, Archimedes' principle, and Bernoulli's principle.", "Pressure at a depth h in a liquid of density ρ is given by:", ["ρ / gh", "ρgh", "h / ρg", "g / ρh"], 1, "Liquid pressure increases with depth and density according to P = ρgh."],
+      ["Pressure", "Buoyant force and flotation.", "An object floats in water when:", ["Buoyant force is greater than its weight", "Buoyant force equals its weight", "Its density is greater than water", "Upthrust is zero"], 1, "A floating body in vertical equilibrium has buoyant force equal in magnitude to its weight."],
+      ["Electricity", "Electric current, potential difference, resistance, electromotive force (e.m.f.), and internal resistance.", "A resistor of 6 Ω carries a current of 2 A. What is the potential difference across it?", ["3 V", "4 V", "8 V", "12 V"], 3, "Using V = IR: V = 2 A × 6 Ω = 12 V."],
+      ["Electricity", "Electrical energy and power.", "Which expression gives electrical power P?", ["I²R", "V² / R", "VI", "All of these"], 3, "Electrical power can be calculated using P = VI, P = I²R, or P = V² / R."],
+      ["Electromagnetism", "Magnetic effect of a current, force on a current-carrying conductor, electromagnetic induction, and transformers.", "Which rule is used to determine the direction of force on a current-carrying conductor in a magnetic field?", ["Fleming's right-hand rule", "Fleming's left-hand rule", "Right-hand grip rule", "Lenz's law"], 1, "Fleming's left-hand rule links thumb (Force), first finger (Field), and second finger (Current)."],
+      ["Electromagnetism", "Transformers and power transmission.", "Why is electrical power transmitted at high voltage along grid cables?", ["To increase cable resistance", "To reduce current and minimise I²R heat loss", "To stop alternating current", "To increase frequency"], 1, "Higher voltage lowers current for the same power, reducing heat loss (P_loss = I²R) in cables."],
+      ["Electronics", "Semiconductors, p-n junction diode, and transistor.", "In a p-n junction diode, current flows easily when it is:", ["Forward-biased", "Reverse-biased", "Unconnected", "Heated above melting point"], 0, "Forward bias narrows the depletion layer so charge carriers cross the junction easily."],
+      ["Electronics", "Transistor as a switch.", "In a transistor circuit used as a switch, a small base current controls a:", ["Smaller collector current", "Much larger collector current", "Zero emitter current", "Constant battery voltage"], 1, "A small base current switches on a much larger current between collector and emitter."],
+      ["Nuclear Physics", "Radioactive decay, half-life, nuclear fission, and nuclear fusion.", "A radioactive sample has a half-life of 3 hours. After 9 hours, what fraction of the original undecayed nuclei remains?", ["1/2", "1/4", "1/8", "1/16"], 2, "9 hours ÷ 3 hours = 3 half-lives; (1/2)³ = 1/8 remains."],
+      ["Nuclear Physics", "Mass defect and nuclear energy.", "Which equation relates mass defect (Δm) and released energy (E)?", ["E = mc", "E = Δmc²", "F = ma", "λ = h/p"], 1, "Einstein's mass-energy equivalence is E = Δmc²."],
+      ["Quantum Physics", "Blackbody radiation, photons, photoelectric effect, and wave-particle duality.", "In the photoelectric effect, increasing the frequency of incident light above threshold frequency increases the:", ["Maximum kinetic energy of emitted photoelectrons", "Number of photons per second only", "Work function of the metal", "Planck constant"], 0, "Each photon has energy hf; higher frequency above threshold gives photoelectrons greater kinetic energy."],
+      ["Quantum Physics", "Photon energy.", "Photon energy E is directly proportional to:", ["Wavelength λ", "Frequency f", "1 / f", "Amplitudes of wave"], 1, "Photon energy is given by E = hf, where h is Planck's constant and f is frequency."]
+    ]
+  },
+  chemistry: {
+    4: [
+      ["Introduction to Chemistry", "Scientific method, laboratory safety, and everyday applications of chemistry.", "Which safety precaution should be taken when diluting concentrated acid?", ["Add water rapidly into concentrated acid", "Add concentrated acid slowly into water while stirring", "Heat the acid to boiling first", "Pour acid onto a dry paper towel"], 1, "Adding concentrated acid slowly into water with gentle stirring disperses heat safely and prevents splashing."],
+      ["Matter and the Atomic Structure", "States of matter, kinetic theory, isotopes, and electron arrangement.", "An atom has 11 protons, 12 neutrons, and 11 electrons. What is its nucleon number?", ["11", "12", "22", "23"], 3, "Nucleon number equals the total number of protons and neutrons: 11 + 12 = 23."],
+      ["The Mole Concept, Chemical Formulae and Equations", "Relative atomic mass, mole calculations, empirical/molecular formulae, and chemical equations.", "How many moles of oxygen gas (O2) are present in 64 g of oxygen gas? (Molar mass of O2 = 32 g mol^-1)", ["0.5 mol", "1.0 mol", "2.0 mol", "4.0 mol"], 2, "Number of moles = mass / molar mass = 64 g / 32 g mol^-1 = 2.0 mol."],
+      ["The Periodic Table of Elements", "Historical development, Group 1, Group 17, Group 18, Period 3, and transition elements.", "Going down Group 1 (alkali metals) in the Periodic Table, reactivity with water increases because:", ["Atomic radius decreases", "Valence electron is farther from the nucleus and lost more easily", "Number of valence electrons increases", "Electronegativity increases"], 1, "Down Group 1, the single valence electron is further away and less strongly attracted, making it easier to lose."],
+      ["Chemical Bonds", "Ionic bonds, covalent bonds, hydrogen bonds, and metallic bonds.", "Which substance conducts electricity in both the molten state and aqueous solution?", ["Naphthalene", "Sodium chloride", "Glucose", "Ethanol"], 1, "Sodium chloride is an ionic compound whose ions become free to move when molten or dissolved in water."],
+      ["Acids, Bases and Salts", "Strong and weak acids/alkalis, pH scale, and preparation/purification of salts.", "Which acid is a weak acid in aqueous solution?", ["Hydrochloric acid", "Nitric acid", "Sulfuric acid", "Ethanoic acid"], 3, "Ethanoic acid ionises only partially in water, making it a weak acid."],
+      ["Rate of Reaction", "Factors affecting rate of reaction and collision theory.", "How does increasing the concentration of a reactant increase the rate of reaction?", ["It lowers activation energy", "It increases kinetic energy of all particles", "It increases the number of particles per unit volume, raising collision frequency", "It changes the enthalpy of reaction"], 2, "More particles per unit volume increases the frequency of collisions between reacting particles."],
+      ["Manufactured Substances in Industry", "Alloys, glass, ceramics, and composite materials.", "Why is bronze (an alloy of copper and tin) harder than pure copper?", ["Tin atoms have smaller mass", "Different-sized tin atoms disrupt regular layers of copper atoms from sliding easily", "Bronze has no metallic bonds", "Tin removes all free electrons"], 1, "Foreign atoms of a different size prevent layers of metal atoms from sliding over one another easily."]
+    ],
+    5: [
+      ["Redox Equilibrium", "Oxidation, reduction, rusting control, electrochemical cells, and electrolysis.", "In an electrolytic cell using inert carbon electrodes on molten lead(II) bromide, where does bromine form?", ["At the cathode", "At the anode", "In the middle of the electrolyte", "On the connecting wire"], 1, "Bromide ions (Br^-) are negatively charged anions that move to the anode and are oxidised to bromine."],
+      ["Carbon Compound", "Alkanes, alkenes, alcohols, carboxylic acids, esters, and fats.", "Which general formula represents the homologous series of alkanes?", ["C_nH_2n", "C_nH_2n+2", "C_nH_2n-2", "C_nH_2n+1OH"], 1, "Alkanes are saturated hydrocarbons with the general formula C_nH_2n+2."],
+      ["Thermochemistry", "Heat of precipitation, displacement, neutralisation, combustion, and fuel value.", "In an endothermic reaction, what is the sign of the enthalpy change (Delta H)?", ["Negative (-)", "Positive (+)", "Zero (0)", "Always equal to -100 kJ mol^-1"], 1, "Endothermic reactions absorb heat energy from the surroundings, giving a positive enthalpy change (+Delta H)."],
+      ["Polymer", "Natural rubber, vulcanisation, synthetic polymers, and polymer recycling.", "Why is vulcanised rubber stronger and more elastic than natural rubber?", ["Sulfur atoms are removed completely", "Sulfur cross-links form between polymer chains, preventing them from slipping easily", "It becomes a ceramic", "Its molecular mass becomes zero"], 1, "Cross-links of sulfur atoms hold rubber molecules together and help them return to their original shape."],
+      ["Consumer and Industrial Chemistry", "Oils and fats, cleaning agents, food additives, medicines, and nanotechnology.", "What is the main difference between soap and detergent when used in hard water?", ["Soap forms a lather faster in hard water", "Soap forms insoluble scum with Mg^2+ and Ca^2+ ions, whereas detergent stays soluble", "Detergent is made only from coconut oil", "Soap has no hydrophilic head"], 1, "Detergents do not form scum with magnesium or calcium ions in hard water, so they clean effectively in hard water."]
+    ]
+  },
+  math: {
+    1: [
+      ["Rational Numbers", "Integers, fractions, and decimals in everyday problem solving.", "Calculate: (-12) + 7 - (-4)", ["1", "-1", "-9", "-23"], 1, "(-12 + 7) + 4 = -5 + 4 = -1."],
+      ["Factors and Multiples", "Prime factors, highest common factor (HCF), and lowest common multiple (LCM).", "What is the lowest common multiple (LCM) of 6 and 8?", ["2", "14", "24", "48"], 2, "Multiples of 6: 6, 12, 18, 24... Multiples of 8: 8, 16, 24... The smallest common multiple is 24."],
+      ["Squares, Square Roots, Cubes and Cube Roots", "Estimating and calculating squares, cubes, and roots.", "What is the value of cube root of 64 + square root of 25?", ["9", "11", "13", "89"], 0, "Cube root of 64 is 4, and square root of 25 is 5; 4 + 5 = 9."],
+      ["Ratios, Rates and Proportions", "Representing relationships and solving proportion problems.", "A car travels 180 km in 3 hours at a constant speed. What is its speed in km/h?", ["540 km/h", "60 km/h", "183 km/h", "30 km/h"], 1, "Speed = distance / time = 180 km / 3 h = 60 km/h."],
+      ["Algebraic Expressions", "Variables, algebraic terms, and simplifying expressions.", "Simplify: 5a + 3b - 2a + 4b", ["3a + 7b", "7a + 7b", "3a - b", "8ab"], 0, "Group like terms: (5a - 2a) + (3b + 4b) = 3a + 7b."],
+      ["Linear Equations", "Linear equations in one variable.", "If 3x - 7 = 11, what is the value of x?", ["4", "6", "12", "18"], 1, "3x = 18, so x = 6."],
+      ["Linear Inequalities", "Inequality symbols and number lines.", "Which integer satisfies x > -2 and x <= 1?", ["-2", "-1", "2", "3"], 1, "-1 is greater than -2 and less than or equal to 1."],
+      ["Lines and Angles", "Angles on a straight line, intersecting lines, and parallel lines.", "Two supplementary angles add up to:", ["45 degrees", "90 degrees", "180 degrees", "360 degrees"], 2, "Supplementary angles always sum to 180 degrees."],
+      ["Polygons", "Properties of triangles and quadrilaterals.", "What is the sum of interior angles of a triangle?", ["90 degrees", "180 degrees", "270 degrees", "360 degrees"], 1, "The interior angles of any planar triangle add up to 180 degrees."],
+      ["Perimeter and Area", "Perimeter and area of triangles, parallelograms, trapezia, and kites.", "Find the area of a triangle with base 10 cm and height 6 cm.", ["16 cm^2", "30 cm^2", "60 cm^2", "120 cm^2"], 1, "Area of triangle = 1/2 x base x height = 0.5 x 10 x 6 = 30 cm^2."],
+      ["Introduction to Set", "Elements, set notation, and universal/empty sets.", "If set P = {vowels in the word MATH}, how many elements are in P?", ["0", "1", "2", "4"], 1, "The only vowel in MATH is A, so n(P) = 1."],
+      ["Data Handling", "Collecting, classifying, and organising data.", "Which chart is best for showing parts of a whole in percentages?", ["Pie chart", "Line graph", "Scatter plot", "Histogram"], 0, "A pie chart divides a whole circle into sectors representing proportions or percentages."],
+      ["The Pythagoras Theorem", "Right-angled triangles and Pythagorean triples.", "In a right-angled triangle with legs 3 cm and 4 cm, what is the hypotenuse?", ["5 cm", "7 cm", "12 cm", "25 cm"], 0, "Hypotenuse = sqrt(3^2 + 4^2) = sqrt(9 + 16) = 5 cm."]
+    ],
+    2: [
+      ["Polygons", "Regular and irregular polygons, interior and exterior angles.", "What is the sum of interior angles of a pentagon (5 sides)?", ["360 degrees", "540 degrees", "720 degrees", "180 degrees"], 1, "(n - 2) x 180 degrees = (5 - 2) x 180 degrees = 540 degrees."],
+      ["Factorisation and Algebraic Fractions", "Expanding and factorising algebraic expressions.", "Factorise completely: x^2 - 9", ["(x - 3)(x - 3)", "(x + 3)(x - 3)", "(x + 9)(x - 1)", "x(x - 9)"], 1, "Difference of two squares: a^2 - b^2 = (a + b)(a - b)."],
+      ["Algebraic Formulae", "Subject of a formula and substituting values.", "Given v = u + at, find v when u = 5, a = 3, and t = 4.", ["17", "20", "32", "60"], 0, "v = 5 + (3 x 4) = 5 + 12 = 17."],
+      ["Circles", "Parts of a circle, circumference, area, arc length, and sector area.", "Which formula gives the area of a circle of radius r?", ["2 pi r", "pi d", "pi r^2", "1/2 pi r^2"], 2, "The area of a circle is pi r^2."],
+      ["Three-Dimensional Geometrical Shapes", "Nets, surface area, and volume of 3D shapes.", "Find the volume of a cuboid measuring 4 cm by 3 cm by 5 cm.", ["12 cm^3", "24 cm^3", "60 cm^3", "120 cm^3"], 2, "Volume = length x width x height = 4 x 3 x 5 = 60 cm^3."],
+      ["Distance and Midpoint", "Cartesian coordinates, distance between two points, and midpoint.", "What is the midpoint of (2, 4) and (6, 8)?", ["(4, 6)", "(8, 12)", "(2, 2)", "(3, 4)"], 0, "Midpoint = ((2+6)/2, (4+8)/2) = (4, 6)."],
+      ["Graphs of Functions", "Linear and quadratic graphs and reading values.", "On the line y = 2x + 1, what is the value of y when x = 3?", ["5", "6", "7", "9"], 2, "y = 2(3) + 1 = 7."],
+      ["Speed and Acceleration", "Distance-time and speed-time graphs.", "A cyclist travels 45 km in 1.5 hours. What is the average speed?", ["30 km/h", "67.5 km/h", "46.5 km/h", "15 km/h"], 0, "Average speed = 45 / 1.5 = 30 km/h."],
+      ["Gradient of a Straight Line", "Gradient formula and interpretation.", "Find the gradient of a line passing through (0, 2) and (4, 10).", ["1", "2", "3", "4"], 1, "Gradient m = (10 - 2) / (4 - 0) = 8 / 4 = 2."],
+      ["Isometric Transformations", "Translation, reflection, and rotation.", "Which transformation changes position and orientation (rotation) without changing size?", ["Translation", "Reflection", "Rotation", "Enlargement"], 2, "Rotation turns a shape around a fixed centre while preserving size and shape."],
+      ["Measures of Central Tendency", "Mean, median, and mode.", "Find the median of the data set: 3, 7, 2, 9, 5.", ["3", "5", "6", "7"], 1, "Ordered data: 2, 3, 5, 7, 9. The middle value (median) is 5."],
+      ["Simple Probability", "Sample space and probability of an event.", "A fair die is rolled once. What is the probability of getting an even number?", ["1/6", "1/3", "1/2", "2/3"], 2, "Even outcomes are {2, 4, 6} out of 6 outcomes: 3/6 = 1/2."]
+    ],
+    3: [
+      ["Indices", "Index notation and laws of indices.", "Simplify: 2^3 x 2^4", ["2^7", "2^12", "4^7", "2^1"], 0, "When multiplying powers with the same base, add the indices: 3 + 4 = 7."],
+      ["Standard Form", "Significant figures and scientific notation (A x 10^n).", "Express 0.00045 in standard form.", ["4.5 x 10^-3", "4.5 x 10^-4", "4.5 x 10^4", "0.45 x 10^-3"], 1, "Move the decimal point 4 places to the right to get 4.5 x 10^-4."],
+      ["Consumer Mathematics: Savings and Investments, Credit and Debt", "Simple interest, compound interest, and credit card basics.", "RM1,000 is saved at 4% simple interest per year. How much interest is earned after 2 years?", ["RM40", "RM80", "RM108", "RM1,080"], 1, "Simple interest I = Prt = 1000 x 0.04 x 2 = RM80."],
+      ["Scale Drawings", "Scale ratios and finding actual or drawing lengths.", "A map uses a scale of 1 : 50,000. Two towns are 4 cm apart on the map. What is the actual distance in km?", ["0.2 km", "2 km", "20 km", "200 km"], 1, "Actual distance = 4 x 50,000 cm = 200,000 cm = 2,000 m = 2 km."],
+      ["Trigonometric Ratios", "Sine, cosine, and tangent in right-angled triangles.", "In a right-angled triangle, sin theta equals:", ["Adjacent / Hypotenuse", "Opposite / Hypotenuse", "Opposite / Adjacent", "Hypotenuse / Opposite"], 1, "By definition in a right-angled triangle, sin theta = Opposite / Hypotenuse."],
+      ["Angles and Tangents of Circles", "Angle properties in circles and tangents.", "The angle subtended by a semicircle at the circumference is always:", ["45 degrees", "60 degrees", "90 degrees", "180 degrees"], 2, "An angle inscribed in a semicircle is a right angle (90 degrees)."],
+      ["Plans and Elevations", "Orthogonal projections, front elevation, and side elevation.", "A front elevation shows a 3D object viewed from:", ["Directly above", "Directly in front", "The right side", "Inside a cross-section"], 1, "Front elevation is the orthogonal projection viewed straight from the front."],
+      ["Locus in Two Dimensions", "Constant distance from a point, line, or two points.", "The locus of a point that moves at a constant distance from a fixed point is a:", ["Straight line", "Circle", "Parabola", "Parallel pair of lines"], 1, "All points equidistant from a single fixed point form a circle."]
+    ],
+    4: [
+      ["Quadratic Functions and Equations", "Quadratic graphs, roots, and solving quadratic equations.", "Find the roots of x^2 - 5x + 6 = 0", ["2 and 3", "-2 and -3", "1 and 6", "-1 and -6"], 0, "(x - 2)(x - 3) = 0 gives x = 2 or x = 3."],
+      ["Number Bases", "Base 2, base 8, and base 10 conversions.", "Convert binary 101_2 to base 10.", ["3", "5", "6", "7"], 1, "(1 x 2^2) + (0 x 2^1) + (1 x 2^0) = 4 + 0 + 1 = 5."],
+      ["Logical Reasoning", "Statements, quantifiers, implications, and arguments.", "Which statement is a compound statement using 'and'?", ["5 is a prime number", "x + 2 = 7", "6 is even and 6 is divisible by 3", "Draw a circle"], 2, "It joins two propositions with the logical connective 'and'."],
+      ["Operations on Sets", "Intersection, union, complement, and Venn diagrams.", "If A = {1, 2, 3} and B = {2, 3, 4}, what is A intersect B?", ["{1, 2, 3, 4}", "{2, 3}", "{1, 4}", "Empty set"], 1, "Intersection contains elements found in both set A and set B: {2, 3}."],
+      ["Network in Graph Theory", "Vertices, edges, degrees, and shortest paths.", "In a graph, the sum of the degrees of all vertices is always equal to:", ["Number of vertices", "Twice the number of edges", "Half the number of edges", "Number of loops only"], 1, "Each edge connects two endpoints, contributing 2 to the total sum of vertex degrees."],
+      ["Linear Inequalities in Two Variables", "Shading regions defined by linear inequalities.", "Which point lies in the region y < 2x + 1?", ["(0, 0)", "(0, 2)", "(1, 4)", "(-1, 0)"], 0, "For (0, 0): 0 < 2(0) + 1 -> 0 < 1, which is true."],
+      ["Graphs of Motion", "Distance-time and speed-time graphs.", "A flat (horizontal) line on a distance-time graph indicates:", ["Constant speed", "Object is stationary (at rest)", "Uniform acceleration", "Deceleration"], 1, "Distance does not change over time when an object is stationary."],
+      ["Measures of Dispersion for Ungrouped Data", "Range, interquartile range, variance, and standard deviation.", "Find the range of the data set: 12, 5, 19, 8, 15.", ["7", "12", "14", "19"], 2, "Range = largest value - smallest value = 19 - 5 = 14."],
+      ["Probability of Combined Events", "Dependent and independent events, mutually exclusive events.", "If P(A) = 0.3 and events A and B are mutually exclusive, what is P(A or B) if P(B) = 0.2?", ["0.06", "0.10", "0.50", "0.60"], 2, "For mutually exclusive events, P(A or B) = P(A) + P(B) = 0.3 + 0.2 = 0.50."]
+    ],
+    5: [
+      ["Variation", "Direct, inverse, and joint variation.", "If y varies directly as x and y = 10 when x = 2, find y when x = 5.", ["20", "25", "15", "50"], 1, "y = kx -> 10 = 2k -> k = 5. When x = 5, y = 5(5) = 25."],
+      ["Matrices", "Order of a matrix, addition, subtraction, and multiplication.", "What is the order of a matrix with 2 rows and 3 columns?", ["3 x 2", "2 x 3", "6 x 1", "1 x 6"], 1, "Matrix order is written as (number of rows) x (number of columns), so 2 x 3."],
+      ["Consumer Mathematics: Insurance", "Risk, coverage, premiums, and co-insurance.", "What is the main purpose of buying insurance?", ["Guarantee a profit on savings", "Transfer financial risk of unexpected loss to an insurer", "Eliminate all accidents", "Avoid paying taxes"], 1, "Insurance spreads and transfers the financial risk of covered losses in exchange for a premium."],
+      ["Consumer Mathematics: Taxation", "Income tax, property assessment tax, quit rent, and reliefs.", "Tax relief in personal income tax calculation is deducted from:", ["Total annual income to find chargeable income", "Final tax payable only", "Bank savings interest", "Employer EPF contribution"], 0, "Tax reliefs and exemptions are subtracted from total income to determine chargeable income."],
+      ["Congruency, Enlargement and Combined Transformations", "Scale factor, centre of enlargement, and area relationships.", "Under an enlargement with scale factor k = 3, the area of the image is how many times the object's area?", ["3 times", "6 times", "9 times", "1/3 times"], 2, "Area scales by k^2: 3^2 = 9 times."],
+      ["Ratios and Graphs of Trigonometric Functions", "Sine, cosine, and tangent in quadrants and their graphs.", "What is the maximum value of y = sin x for all real x?", ["0", "0.5", "1", "2"], 2, "The sine function oscillates between -1 and +1, so its maximum value is 1."],
+      ["Measures of Dispersion for Grouped Data", "Frequency tables, histograms, ogives, and quartiles.", "In a grouped frequency distribution, the midpoint of a class interval is called the:", ["Cumulative frequency", "Class boundary", "Class mark (midpoint)", "Interquartile range"], 2, "The class mark is the average of the lower and upper limits of a class interval."],
+      ["Mathematical Modelling", "Formulating, solving, and validating real-world math models.", "What is the first step in mathematical modelling of a real-world problem?", ["Write a computer program", "Identify and define the real-world problem and key variables", "Plot a 3D graph", "Guess the final answer"], 1, "A mathematical model starts by understanding the problem and defining relevant variables and assumptions."]
+    ]
+  },
+  science: {
+    2: [
+      ["Biodiversity", "Classification of organisms and vertebrates vs. invertebrates.", "Which group of vertebrates has feathers and lays hard-shelled eggs?", ["Mammals", "Reptiles", "Birds", "Amphibians"], 2, "Birds are warm-blooded vertebrates covered with feathers."],
+      ["Ecosystem", "Producers, consumers, decomposers, food webs, and interdependence.", "In a food chain, which organism acts as a decomposer?", ["Grass", "Frog", "Mushroom (fungus)", "Eagle"], 2, "Fungi and certain bacteria break down dead organic matter, recycling nutrients."],
+      ["Nutrition", "Balanced diet, food classes, digestive system, and absorption.", "Which nutrient is mainly used for growth and tissue repair?", ["Carbohydrates", "Proteins", "Fats", "Fibre"], 1, "Proteins supply amino acids needed to build and repair body tissues."],
+      ["Human Health", "Infectious and non-infectious diseases and body defence.", "Which disease is non-infectious?", ["Dengue fever", "Tuberculosis", "Diabetes mellitus", "Influenza"], 2, "Diabetes mellitus is a non-infectious metabolic condition, not spread by pathogens."],
+      ["Water and Solution", "Properties of water, filtration, distillation, and water purification.", "Which purification method removes dissolved salts and produces pure water?", ["Filtration", "Distillation", "Sedimentation", "Screening"], 1, "Distillation boils water and condenses the vapour, leaving dissolved salts behind."],
+      ["Acid and Alkali", "Properties of acids and alkalis, indicators, and neutralisation.", "What is the product of neutralisation between an acid and an alkali?", ["Salt and water only", "Salt and hydrogen gas", "Metal oxide and water", "Carbon dioxide and water"], 0, "Neutralisation of an acid by an alkali produces a salt and water."],
+      ["Electricity and Magnetism", "Electric current, circuits, electromagnets, and magnetic fields.", "A device that uses electric current to create a temporary magnetic field is an:", ["Electromagnet", "Permanent bar magnet", "Insulator", "Thermocouple"], 0, "An electromagnet relies on current flowing through a coil around a magnetic core."],
+      ["Force and Motion", "Types of forces, effects of force, and measurement of force.", "Which instrument is used to measure force in newtons (N)?", ["Spring balance (newton meter)", "Measuring cylinder", "Stopclock", "Thermometer"], 0, "A spring balance measures force directly in newtons."],
+      ["Heat", "Heat vs. temperature, expansion/contraction, and heat transfer.", "Which method of heat transfer occurs mainly in fluids (liquids and gases) due to density differences?", ["Conduction", "Convection", "Radiation", "Evaporation"], 1, "Convection currents form as warmer, less dense fluid rises and cooler, denser fluid sinks."],
+      ["Sound Waves", "Production, propagation, pitch, and loudness of sound.", "Can sound waves travel through a vacuum (empty space)?", ["Yes, faster than light", "Yes, at 340 m/s", "No, sound requires a medium to vibrate", "Only at high temperatures"], 2, "Sound is a mechanical wave that needs particles in a medium to transmit vibrations."],
+      ["Stars and Galaxies in the Universe", "Characteristics of stars and types of galaxies.", "Which galaxy is Earth located in?", ["Andromeda", "Milky Way", "Triangulum", "Sombrero"], 1, "The Solar System lies within the Milky Way galaxy."],
+      ["Solar System", "Planets, orbits, and characteristics of Solar System bodies.", "Which planet is closest to the Sun?", ["Venus", "Mercury", "Mars", "Earth"], 1, "Mercury orbits closest to the Sun."],
+      ["Meteoroid, Asteroid and Comet", "Differences between meteoroids, meteors, meteorites, asteroids, and comets.", "What is a meteoroid that burns up in Earth's atmosphere called?", ["Meteor", "Asteroid", "Comet", "Satellite"], 0, "A streak of light produced when a meteoroid burns up in Earth's atmosphere is a meteor."]
+    ],
+    3: [
+      ["Stimuli and Responses", "Human nervous system, sense organs, and plant responses.", "Which part of the human eye detects light and forms an image?", ["Cornea", "Iris", "Retina", "Pupil"], 2, "The retina contains photoreceptor cells (rods and cones) that detect light."],
+      ["Respiration", "Human respiratory system, gas exchange, and smoking effects.", "Which gas diffuses from alveoli into blood capillaries?", ["Carbon dioxide", "Oxygen", "Nitrogen", "Argon"], 1, "Oxygen diffuses from the higher concentration in alveoli into blood capillaries."],
+      ["Transportation", "Transport system in humans (heart, blood, blood groups) and plants (transpiration).", "Which blood group is known as the universal donor for red blood cells in emergencies?", ["Group A", "Group B", "Group AB", "Group O negative"], 3, "Group O negative red blood cells lack A, B, and Rh antigens."],
+      ["Reactivity of Metals", "Reactivity series of metals and extraction of metals from ores.", "In the reactivity series of metals, which metal is more reactive than zinc?", ["Iron", "Lead", "Magnesium", "Copper"], 2, "Magnesium lies above zinc in the reactivity series of metals."],
+      ["Thermochemistry", "Endothermic and exothermic reactions in daily life.", "A cold pack used for a sports injury absorbs heat from the surroundings. This is an:", ["Exothermic reaction", "Endothermic reaction", "Combustion reaction", "Neutralisation"], 1, "A reaction that absorbs heat from its surroundings is endothermic."],
+      ["Electricity and Magnetism", "Generation of electricity, transformers, and domestic wiring.", "Which component in a three-pin plug melts to protect the circuit from excessive current?", ["Earth wire", "Fuse", "Switch", "Neutral wire"], 1, "A fuse melts when current exceeds its rating, breaking the circuit for safety."],
+      ["Energy and Power", "Work, energy, power, and energy efficiency.", "Calculate work done when a force of 15 N moves an object 4 m in the direction of the force.", ["3.75 J", "19 J", "60 J", "150 J"], 2, "Work done W = F x s = 15 N x 4 m = 60 J."],
+      ["Radioactivity", "Discovery of radioactivity, ionising radiation, and half-life.", "Which radiation has the highest penetrating power?", ["Alpha particles", "Beta particles", "Gamma rays", "All have equal penetration"], 2, "Gamma rays are high-energy electromagnetic waves with high penetrating ability."],
+      ["Space Weather", "Structure of the Sun, solar flares, sunspots, and Earth's magnetosphere.", "What protects Earth from most charged particles in the solar wind?", ["Ozone layer", "Earth's magnetosphere", "Troposphere", "Stratosphere"], 1, "Earth's magnetic field and magnetosphere deflect much of the solar wind."],
+      ["Space Exploration", "Development in astronomy and space technology.", "What is the role of a remote sensing satellite?", ["Orbit only around Mars", "Collect data and images of Earth's surface from space", "Generate nuclear fusion energy", "Replace all ground telescopes"], 1, "Remote sensing satellites observe Earth for weather, agriculture, mapping, and disaster monitoring."]
+    ],
+    4: [
+      ["Safety Measures in the Laboratory", "PPE, emergency eye wash/shower, waste disposal, and fire extinguishers.", "Which equipment is used to wash chemicals out of the eyes immediately?", ["Fume chamber", "Eyewash station", "Bunsen burner", "Tripod stand"], 1, "An eyewash station flushes chemical splashes from the eyes safely."],
+      ["Emergency Help", "CPR and Heimlich manoeuvre.", "What is the Heimlich manoeuvre used for?", ["Treating a fractured ankle", "Clearing airway obstruction due to choking", "Measuring blood pressure", "Bandaging a burn"], 1, "The Heimlich manoeuvre applies abdominal thrusts to dislodge an object blocking the airway."],
+      ["Techniques in Measuring Parameters of Body Health", "Body temperature, pulse rate, blood pressure, and BMI.", "Normal resting adult blood pressure is approximately:", ["80/50 mmHg", "120/80 mmHg", "180/110 mmHg", "60/40 mmHg"], 1, "Around 120/80 mmHg is the typical reference range for normal resting blood pressure."],
+      ["Green Technology for Environmental Sustainability", "Socio-scientific issues and environmental sectors.", "Which sector is part of Malaysia's National Green Technology Policy?", ["Energy", "Transport", "Waste and water management", "All of these"], 3, "Green technology spans energy, transportation, building, water/waste, and agriculture."],
+      ["Genetics", "Mitosis, meiosis, mutation, and DNA structure.", "A change in the nucleotide sequence of DNA is called a:", ["Mutation", "Osmosis", "Transpiration", "Pollination"], 0, "A mutation is a permanent change in the DNA sequence."],
+      ["Support, Movement and Growth", "Human skeleton, muscle action, and plant support.", "Which plant adaptation helps aquatic plants (hydrophytes) stay upright or float?", ["Woody heartwood", "Large air spaces (aerenchyma) and buoyancy", "Deep taproots only", "Thick bark"], 1, "Air spaces in tissues provide buoyancy and support in water."],
+      ["Body Coordination", "Endocrine system, homeostasis, and drug/alcohol effects.", "Which gland is known as the master gland of the endocrine system?", ["Thyroid", "Pituitary gland", "Pancreas", "Adrenal gland"], 1, "The pituitary gland secretes hormones that regulate other endocrine glands."],
+      ["Elements and Substances", "Matter, periodic table, and chemical bonding.", "Elements in the same group of the Periodic Table share the same:", ["Number of electron shells", "Number of valence electrons", "Atomic mass", "Density"], 1, "Elements in the same group have the same number of valence electrons."]
+    ],
+    5: [
+      ["Microorganisms", "Classification, growth factors, useful microbes, and aseptic technique.", "Which microorganism is used in making bread dough rise?", ["Virus", "Yeast", "Protozoa", "Algae"], 1, "Yeast ferments sugars and releases carbon dioxide gas, causing dough to rise."],
+      ["Nutrition and Food Technology", "Calorific value, macronutrients, food processing, and packaging.", "Which food class has the highest calorific value per gram?", ["Carbohydrates", "Proteins", "Fats/lipids", "Dietary fibre"], 2, "Fats provide roughly 9 kcal/g, about double the energy per gram of carbohydrates or proteins."],
+      ["Sustainability of the Environment", "Carbon footprint, thermal pollution, and sustainable development.", "What is a carbon footprint?", ["A footprint left in charcoal", "Total greenhouse gas emissions caused directly and indirectly by an individual or activity", "Measure of soil pH", "Amount of rainfall in a year"], 1, "Carbon footprint measures total greenhouse gas emissions associated with an activity or entity."],
+      ["Rate of Reaction", "Factors affecting rate of reaction and industrial applications.", "In the Haber process for manufacturing ammonia, why is a catalyst (iron) used?", ["To make the reaction endothermic", "To speed up the rate of reaction without being used up", "To double the mass of nitrogen", "To lower atmospheric pressure"], 1, "A catalyst provides an alternative pathway with lower activation energy to increase reaction rate."],
+      ["Carbon Compounds", "Hydrocarbons, alcohols, fats, and palm oil industry.", "Which gas is produced when a hydrocarbon burns completely in excess oxygen?", ["Carbon dioxide and water", "Carbon monoxide only", "Nitrogen", "Hydrogen"], 0, "Complete combustion of a hydrocarbon in excess oxygen produces CO2 and H2O."],
+      ["Electrochemistry", "Electrolytic cells, chemical cells, and electroplating.", "In electroplating an iron spoon with silver, where is the iron spoon connected?", ["To the positive terminal (anode)", "To the negative terminal (cathode)", "Not connected to the battery", "To the earth wire"], 1, "The object to be electroplated is connected to the cathode so metal cations are reduced onto it."],
+      ["Force and Motion", "Linear motion, inertia, momentum, and impulse.", "Inertia is the tendency of an object to:", ["Accelerate without force", "Resist changes to its state of rest or uniform motion", "Lose mass over time", "Move only in circles"], 1, "Inertia depends on mass and resists changes in motion."],
+      ["Nuclear Technology", "Nuclear energy, nuclear reactors, and safe use of nuclear technology.", "In a nuclear fission reactor, control rods absorb excess neutrons to:", ["Increase radiation outside the plant", "Regulate and control the rate of the chain reaction", "Convert water into uranium", "Stop cooling water"], 1, "Control rods absorb neutrons to keep fission steady and prevent runaway reactions."]
+    ]
+  },
+  history: {
+    2: [
+      ["Kerajaan Alam Melayu", "Ciri-ciri dan kemasyhuran kerajaan awal di Alam Melayu.", "Which kingdom was famous for its maritime power in the Strait of Malacca?", ["Srivijaya", "Funan", "Majapahit", "Angkor"], 0, "Srivijaya controlled key maritime trade routes along the Strait of Malacca."],
+      ["Kesultanan Melayu Melaka", "Pengasasan dan sistem pentadbiran Melaka.", "Who was the founder of the Malacca Sultanate?", ["Parameswara", "Tun Perak", "Hang Tuah", "Sultan Mahmud Shah"], 0, "Parameswara founded Melaka around 1400 CE."],
+      ["Kesultanan Johor Riau", "Pengasasan, cabaran, dan kegemilangan Kesultanan Johor Riau.", "Which Malay sultanate continued the heritage of the Malacca Sultanate after 1511?", ["Kesultanan Johor Riau", "Kesultanan Brunei", "Kesultanan Sulu", "Kesultanan Aceh"], 0, "The Johor Riau Sultanate emerged as the successor state to Malacca."],
+      ["Kerajaan Kedah, Kelantan, Negeri Sembilan dan Perlis", "Sejarah pemerintahan dan keunikan negeri-negeri Melayu.", "Negeri Sembilan is well known for practicing:", ["Adat Perpatih", "Sistem Residen", "Undang-Undang Tubuh Johor", "Perjanjian Bangkok"], 0, "Adat Perpatih is the traditional matrilineal customary law practiced in Negeri Sembilan and Naning."],
+      ["Warisan Negeri-Negeri Melayu", "Sistem pemerintahan beraja, perundangan, dan adat istiadat.", "What is the main role of traditional Malay customs (adat) in governance?", ["Promote lawlessness", "Regulate social order, justice, and ceremonial duties", "Abolish monarchy", "Replace trade"], 1, "Traditional customs and laws guided administration, justice, and social conduct."]
+    ],
+    3: [
+      ["Kedatangan Kuasa Barat", "Faktor kedatangan kuasa Barat ke Tanah Melayu.", "Which European power captured Melaka in 1511?", ["British", "Dutch", "Portuguese", "French"], 2, "The Portuguese led by Afonso de Albuquerque captured Melaka in 1511."],
+      ["Pentadbiran Negeri-Negeri Selat", "Pembentukan dan pentadbiran Negeri-Negeri Selat (NNS).", "Which three settlements formed the Straits Settlements (Negeri-Negeri Selat)?", ["Penang, Malacca, Singapore", "Perak, Selangor, Pahang", "Kedah, Perlis, Kelantan", "Sabah, Sarawak, Labuan"], 0, "Penang, Malacca, and Singapore were combined as the Straits Settlements."],
+      ["Pentadbiran Negeri-Negeri Melayu Bersekutu", "Sistem Residen dan pembentukan Negeri-Negeri Melayu Bersekutu (NNMB).", "The Pangkor Treaty was signed in which year?", ["1824", "1874", "1909", "1948"], 1, "The Pangkor Treaty of 1874 marked the start of the British Resident system in Perak."],
+      ["Pentadbiran Negeri-Negeri Melayu Tidak Bersekutu", "Perluasan pengaruh British di utara dan selatan.", "Which treaty transferred four northern Malay states (Kedah, Perlis, Kelantan, Terengganu) from Siam to British influence?", ["Pangkor Treaty 1874", "Bangkok Treaty 1909", "London Treaty 1824", "Burney Treaty 1826"], 1, "Under the Bangkok Treaty of 1909, Siam transferred suzerainty over those four northern states to Britain."],
+      ["Pentadbiran Barat di Sarawak dan Sabah", "Pemerintahan Keluarga Brooke dan SBUB.", "Who became the first White Rajah of Sarawak in 1841?", ["James Brooke", "Charles Brooke", "Vyner Brooke", "Francis Light"], 0, "James Brooke was proclaimed Rajah of Sarawak in 1841."],
+      ["Kesengsaraan Hidup Semasa Pendudukan Jepun", "Kesan ekonomi, sosial, dan pemerintahan tentera Jepun.", "During the Japanese occupation of Malaya, what happened to prices of basic goods?", ["Prices fell sharply", "Inflation rose due to shortages and currency printing", "Goods became free", "Trade increased tenfold"], 1, "Shortages of food and essentials along with banana money inflation caused severe hardship."],
+      ["Era Peralihan Kuasa British di Negara Kita", "Malayan Union 1946 dan bantahan orang Melayu.", "Why did many Malays oppose the Malayan Union proposal of 1946?", ["It gave too much power to the Sultans", "It reduced the sovereignty of the Malay Rulers and granted overly broad citizenship", "It banned rubber exports", "It closed all schools"], 1, "Opposition centred on reduced powers of the Rulers, loose jus soli citizenship, and lack of consultation."]
+    ],
+    4: [
+      ["Warisan Negara Bangsa", "Ciri-ciri negara bangsa dalam Kesultanan Melayu Melaka.", "Which legal code served as a key written law in Melaka's governance?", ["Hukum Kanun Melaka", "Magna Carta", "Perlembagaan Persekutuan", "Perjanjian London"], 0, "Hukum Kanun Melaka and Undang-Undang Laut Melaka were important written laws of Melaka."],
+      ["Kebangkitan Nasionalisme", "Latar belakang dan perkembangan nasionalisme tempatan.", "Which movement aimed to resist Japanese occupation in Malaya during WWII?", ["Kesatuan Melayu Muda", "MPAJA", "UMNO", "PKMM"], 1, "MPAJA (Malayan People's Anti-Japanese Army) conducted anti-Japanese resistance during the occupation."],
+      ["Konflik Dunia dan Pendudukan Jepun", "Perang Dunia Kedua dan pendudukan Jepun di negara kita.", "World War II in the Pacific began with the attack on Pearl Harbor and landings in Malaya in:", ["December 1941", "August 1945", "September 1939", "May 1948"], 0, "Japanese forces attacked Malaya and Pearl Harbor in December 1941."],
+      ["Era Peralihan Kuasa British di Negara Kita", "Penubuhan Persekutuan Tanah Melayu 1948.", "Which body was formed in 1946 to draft constitutional proposals replacing the Malayan Union?", ["Working Committee", "Reid Commission", "Cobbold Commission", "Malayan Planning Unit"], 0, "A Working Committee consisting of British officials, Malay Rulers' representatives, and UMNO drafted the 1948 proposals."],
+      ["Persekutuan Tanah Melayu 1948", "Ciri-ciri dan kepentingan Persekutuan Tanah Melayu 1948.", "What did the Federation of Malaya Agreement 1948 restore?", ["Japanese military rule", "Sovereignty and position of the Malay Rulers under a protected federation", "Direct rule by Portugal", "Abolition of state governments"], 1, "The 1948 agreement restored the position of the Rulers and established a federation with stronger safeguards."],
+      ["Ancaman Komunis dan Darurat", "Pengisytiharan Darurat dan usaha membanteras ancaman komunis.", "What was the Briggs Plan designed to achieve during the Malayan Emergency?", ["Build highways in Sabah", "Resettle dispersed squatter populations into New Villages to cut off communist supplies", "Expand tin mining", "Introduce income tax"], 1, "The Briggs Plan relocated scattered villagers into New Villages to deny food and support to communist insurgents."],
+      ["Usaha ke Arah Kemerdekaan", "Kerjasama kaum, sistem ahli, dan rundingan kemerdekaan.", "What was the main purpose of the Member System (Sistem Ahli) introduced in 1951?", ["Train local leaders in administration before independence", "Collect poll tax", "Replace the High Commissioner immediately", "Draft the 1963 Malaysia Agreement"], 0, "The Member System gave local leaders portfolios to gain administrative experience prior to self-government."],
+      ["Pilihan Raya", "Perkembangan pilihan raya Majlis Perundangan Persekutuan 1955.", "Which coalition won a landslide majority in the 1955 Federal Legislative Council election?", ["Alliance Party (Parti Perikatan)", "Malayan Communist Party", "Independence of Malaya Party", "Labour Party"], 0, "The Alliance Party (UMNO-MCA-MIC) won 51 out of 52 contested seats in 1955."],
+      ["Perlembagaan Persekutuan Tanah Melayu 1957", "Peranan Suruhanjaya Reid dan intipati perjanjian.", "Which commission was appointed in 1956 to draft the constitution for an independent Federation of Malaya?", ["Reid Commission", "Cobbold Commission", "Lytton Commission", "Donoughmore Commission"], 0, "The Reid Commission chaired by Lord Reid drafted the constitution leading to 1957 independence."],
+      ["Pemasyuran Kemerdekaan", "Detik pemasyuran dan kedaulatan negara merdeka.", "On which date was the independence of the Federation of Malaya proclaimed?", ["31 August 1957", "16 September 1963", "1 February 1948", "31 August 1963"], 0, "Merdeka was proclaimed on 31 August 1957 at Stadium Merdeka."]
+    ],
+    5: [
+      ["Kedaulatan Negara", "Jenis kedaulatan, ciri negara berdaulat, dan kepentingan kedaulatan.", "Which of the following is a core feature of a sovereign nation?", ["Government", "Defined borders", "Citizens and sovereignty", "All of these"], 3, "A sovereign state has a defined territory, permanent population/citizens, government, and supreme authority."],
+      ["Perlembagaan Persekutuan", "Sejarah penggubalan dan kedudukan tertinggi Perlembagaan.", "What does the supremacy of the Federal Constitution mean?", ["Parliament is above the Constitution", "The Federal Constitution is the supreme law of the land to which laws must conform", "State customs override federal law in all cases", "Courts cannot review laws"], 1, "Article 4 establishes the Federal Constitution as the supreme law of the Federation."],
+      ["Raja Berperlembagaan dan Demokrasi Berparlimen", "Kedudukan Yang di-Pertuan Agong, Badan Perundangan, Eksekutif, dan Kehakiman.", "Who is the Head of State of Malaysia under the Federal Constitution?", ["Prime Minister", "Yang di-Pertuan Agong", "Chief Justice", "Speaker of the Dewan Rakyat"], 1, "The Yang di-Pertuan Agong is the Supreme Head of the Federation, while the Prime Minister leads the executive government."],
+      ["Sistem Persekutuan", "Pembahagian kuasa Persekutuan dan Negeri (Senarai Persekutuan, Negeri, Bersama).", "Which matter falls under the Federal List in Malaysia's federal system?", ["Foreign affairs and defence", "Islamic law (state-level)", "Land administration (generally state)", "Local government (generally state)"], 0, "External/foreign affairs, defence, internal security, and citizenship are on the Federal List."],
+      ["Pembentukan Malaysia", "Idea pembentukan, rundingan, dan Pemasyhuran Malaysia.", "When was Malaysia officially formed?", ["31 August 1957", "16 September 1963", "1 February 1948", "9 August 1965"], 1, "Malaysia was formed on 16 September 1963 uniting Malaya, Sabah, Sarawak, and Singapore."],
+      ["Cabaran Selepas Pembentukan Malaysia", "Usaha mengatasi cabaran politik, ekonomi, dan perpaduan.", "What was Confrontation (Konfrontasi) between 1963 and 1966?", ["A trade agreement with Japan", "Indonesia's policy of opposition to the formation of Malaysia", "A maritime boundary treaty with Thailand", "An educational reform"], 1, "Konfrontasi was Indonesia's opposition and hostilities against the formation of Malaysia."],
+      ["Membina Kesejahteraan Negara", "Dasar pendidikan kebangsaan, bahasa kebangsaan, dan sukan perpaduan.", "What was a central aim of the Razak Report (1956) and Rahman Talib Report (1960)?", ["Foster national unity through a common national education system", "Replace all schools with private academies", "Eliminate science subjects", "Restrict school attendance to towns"], 0, "Education policies aimed to strengthen national unity while preserving cultural diversity."],
+      ["Membina Kemakmuran Negara", "Dasar Ekonomi Baru (DEB) dan Dasar Pembangunan Nasional.", "What were the two main prongs of the New Economic Policy (Dasar Ekonomi Baru / DEB)?", ["Eradicate poverty and restructure society to eliminate identification of race with economic function", "Increase import tariffs and ban exports", "Privatise all highways and ports", "Reduce agricultural land"], 0, "The DEB aimed to reduce poverty regardless of race and restructure economic participation."],
+      ["Dasar Luar Malaysia", "Asas penggubalan dan penglibatan Malaysia di peringkat serantau/global.", "Which regional organisation did Malaysia help establish in 1967 to promote regional peace and cooperation?", ["ASEAN", "NATO", "OPEC", "SAARC"], 0, "Malaysia was a founding member of the Association of Southeast Asian Nations (ASEAN) in 1967."],
+      ["Kecemerlangan Malaysia di Persada Dunia", "Sumbangan Malaysia dalam keamanan, ekonomi, dan isu global.", "Which global issue has Malaysia consistently voiced support for in international forums?", ["Peaceful conflict resolution, nuclear disarmament, and Palestinian rights", "Expanding nuclear weapons", "Abolishing UN peacekeeping", "Ending international trade"], 0, "Malaysia supports multilateralism, peacekeeping, environmental protection, and humanitarian causes."]
+    ]
+  }
+};
+const extraQuestions = {
+  "Introduction to Biology and Laboratory Rules":[["Which instrument is most suitable for measuring the volume of a small amount of liquid?",["Measuring cylinder","Thermometer","Stopwatch","Balance"],0,"A measuring cylinder is used to measure liquid volume."],["Why should a microscope be carried with two hands?",["To keep the lenses warm","To prevent it from falling","To increase magnification","To make the image brighter"],1,"Supporting the arm and base helps carry a microscope safely."]],
+  "Cell Biology and Organisation":[["Which organelle is the main site of aerobic respiration?",["Ribosome","Mitochondrion","Golgi apparatus","Vacuole"],1,"Mitochondria are the main sites of aerobic respiration."],["Which structure controls the movement of substances into and out of a cell?",["Cell wall","Nucleus","Plasma membrane","Cytoplasm"],2,"The plasma membrane is selectively permeable."]],
+  "Movement of Substances Across a Plasma Membrane":[["Diffusion is the net movement of particles from:",["Low to high concentration","High to low concentration","Low water potential to high water potential only","One cell to another using ATP"],1,"Diffusion occurs down a concentration gradient."],["Which process requires energy from ATP?",["Simple diffusion","Osmosis","Active transport","Facilitated diffusion"],2,"Active transport moves substances against a concentration gradient and requires energy."]],
+  "Metabolism and Enzymes":[["What happens to most enzymes at very high temperatures?",["They become carbohydrates","Their active sites change shape","They turn into substrates","They permanently increase reaction rate"],1,"High temperatures can denature enzymes and alter their active sites."]],
+  "Cell Division":[["How many daughter cells are normally produced at the end of meiosis?",["One","Two","Four","Eight"],2,"Meiosis normally produces four haploid daughter cells."]],
+  "Respiratory Systems in Humans and Animals":[["During inhalation, the diaphragm:",["Relaxes and domes upwards","Contracts and flattens","Stops moving","Moves into the lungs"],1,"Diaphragm contraction increases thoracic volume."]],
+  "Nutrition and Digestive System in Humans":[["Where is most digested food absorbed?",["Stomach","Small intestine","Large intestine","Oesophagus"],1,"Villi in the small intestine provide a large surface area for absorption."]],
+  "Transport in Humans and Animals":[["Which blood vessel carries blood away from the heart?",["Vein","Artery","Capillary","Venule"],1,"Arteries carry blood away from the heart."]],
+  "Inheritance":[["An organism with two identical alleles for a gene is:",["Heterozygous","Homozygous","Hybrid only","Mutated"],1,"Homozygous means the two alleles at a gene locus are the same."]],
+  "Variation":[["Which is an example of continuous variation?",["Ability to roll the tongue","Blood group","Human height","Attached or free earlobes"],2,"Height varies across a continuous range."]]
+};
+
+const DEFAULT_PASSWORDS = {
+  student: '171509TKB',
+  teacher: '0501Hegaa',
+  admin: '0501HEGAAtkb',
+  owner: '0501HEGAAtkb^'
+};
+
+function getPasswords(){ try{ return JSON.parse(localStorage.getItem('blf_pwds')) || DEFAULT_PASSWORDS; }catch(e){ return DEFAULT_PASSWORDS; } }
+function getRewards(){ try{ return JSON.parse(localStorage.getItem('blf_rewards')) || {correctXp:20,attemptXp:5,milestone:100}; }catch(e){ return {correctXp:20,attemptXp:5,milestone:100}; } }
+function getCustomRewards(){ try{ return JSON.parse(localStorage.getItem('blf_custom_rewards')) || []; }catch(e){ return []; } }
+function getCustomQs(){ try{ return JSON.parse(localStorage.getItem('blf_custom_qs')) || []; }catch(e){ return []; } }
+function getRecords(){ try{ return JSON.parse(localStorage.getItem('blf_records')) || []; }catch(e){ return []; } }
+
+function saveRecord(role, user, qText, ok, xpGain){
+  const recs = getRecords();
+  recs.unshift({role, user, subject: subjectNames[activeSubject], form, q: qText, ok, xp: xpGain, ts: new Date().toLocaleString()});
+  localStorage.setItem('blf_records', JSON.stringify(recs.slice(0, 500)));
+}
+
+let activeSubject = 'biology', form = 4, index = 0, qIndex = 0, answered = false, score = 0, attempts = 0, xp = 0, mixed = false, mixedItems = [];
+let activeStudent = '', activeRole = 'student';
+let privateTapCount = 0;
+
+function revealPrivateAccess(){
+  privateTapCount++;
+  if(privateTapCount === 3){
+    document.getElementById('teacherOption').hidden = false;
+  }
+  if(privateTapCount >= 5){
+    document.getElementById('teacherOption').hidden = false;
+    document.getElementById('privateAdminOption').hidden = false;
+    document.getElementById('privateOwnerOption').hidden = false;
+    document.getElementById('accessRole').value = 'admin';
+    updateLoginFields();
+    privateTapCount = 0;
+  }
+}
+
+function updateLoginFields(){
+  const role=document.getElementById('accessRole').value;
+  document.getElementById('studentNameWrap').style.display=role==='student'?'block':'none';
+  document.getElementById('passwordLabel').textContent =
+    role==='student'?'Student password':
+    role==='teacher'?'Teacher password':
+    role==='admin'?'Hegaa Only password':'KaiBoon Only password';
+  document.getElementById('loginError').style.display='none';
+}
+
+function enterPractice(){
+  const pwds = getPasswords();
+  const field=document.getElementById('accessPassword'),nameField=document.getElementById('studentName');
+  const entered=field.value||'',role=document.getElementById('accessRole').value;
+  const name=(nameField.value||'').trim();
+  const expected=pwds[role];
+  if(role==='student'&&!name){
+    document.getElementById('loginError').textContent='Please enter your name or nickname.';
+    document.getElementById('loginError').style.display='block';
+    nameField.focus();return;
+  }
+  if(entered!==expected){
+    document.getElementById('loginError').textContent='That password is not correct. Please try again.';
+    document.getElementById('loginError').style.display='block';
+    field.focus();return;
+  }
+  activeRole=role;
+  activeStudent=role==='student'?name:(role==='teacher'?'Teacher':role==='admin'?'Hegaa Only':'KaiBoon Only');
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('helloUser').textContent = activeStudent;
+
+  const isStaff = role !== 'student';
+  const isPrivate = role === 'admin' || role === 'owner';
+  document.getElementById('staffPortal').style.display = isStaff ? 'block' : 'none';
+  document.getElementById('practiceMain').style.display = (role === 'teacher') ? 'none' : 'grid';
+  document.getElementById('teacherTools').style.display = role === 'teacher' ? 'block' : 'none';
+  document.getElementById('privateStaffTools').style.display = isPrivate ? 'block' : 'none';
+
+  if(role==='teacher'){
+    document.getElementById('staffTitle').textContent='Teacher Portal (Level 2)';
+    document.getElementById('staffRoleBadge').textContent='TEACHER';
+    document.getElementById('staffDescription').textContent='Review Level 1 student activity records only.';
+    mountCustomQuestionBox('teacher');
+    renderRecordsTable('teacher');
+  } else if(isPrivate){
+    document.getElementById('staffTitle').textContent = role==='admin' ? 'Level 3 — Hegaa Only' : 'Level 4 — KaiBoon Only';
+    document.getElementById('staffRoleBadge').textContent = role==='admin' ? 'HEGAA ONLY' : 'KAIBOON ONLY';
+    document.getElementById('staffDescription').textContent = 'Full equal management access + full KSSM practice hub below.';
+    document.getElementById('recordsScopeNote').textContent = role==='owner'
+      ? 'As KaiBoon Only (Level 4), you can view Level 1, Level 3 (Hegaa Only), and Level 4 records.'
+      : 'As Hegaa Only (Level 3), you can view Level 1, Level 3, and Level 4 records.';
+    mountCustomQuestionBox(role);
+    loadAdminInputs();
+    renderRecordsTable(role);
+  }
+  loadProgress();
+  renderFormTabs();
+  render();
+}
+
+function changeUser(){
+  document.getElementById('welcome').style.display='flex';
+  document.getElementById('accessPassword').value='';
+  document.getElementById('staffPortal').style.display='none';
+  document.getElementById('practiceMain').style.display='grid';
+  document.getElementById('accessRole').value='student';
+  updateLoginFields();
+}
+
+function progressKey(){ return 'blf_prog:' + activeRole + ':' + activeStudent.toLowerCase(); }
+function loadProgress(){
+  try{
+    const s = JSON.parse(localStorage.getItem(progressKey()) || 'null');
+    score = s ? s.score||0 : 0; attempts = s ? s.attempts||0 : 0; xp = s ? s.xp||0 : 0;
+  }catch(e){ score=0; attempts=0; xp=0; }
+  updateXpUI();
+}
+function updateXpUI(){
+  const r = getRewards();
+  const level = Math.floor(xp / r.milestone) + 1;
+  const pct = Math.min(100, Math.round((xp % r.milestone) / r.milestone * 100));
+  document.getElementById('xpVal').textContent = xp;
+  document.getElementById('headerXpBadge').textContent = xp + ' XP';
+  document.getElementById('xpFill').style.width = pct + '%';
+  const badges = ['Starter','Explorer','Scholar','KSSM Master','SPM Legend'];
+  document.getElementById('rewardBadge').textContent = badges[Math.min(level-1, badges.length-1)] + ' (Lv ' + level + ')';
+  renderUnlockedRewards();
+}
+function renderUnlockedRewards(){
+  const box = document.getElementById('unlockedRewardsBox');
+  if(!box) return;
+  const list = getCustomRewards().filter(cr => {
+    const matchRole = cr.target === 'both' || (cr.target === 'student' && activeRole === 'student') || (cr.target === 'private' && (activeRole === 'admin' || activeRole === 'owner'));
+    return matchRole && xp >= cr.xp;
+  });
+  if(!list.length){ box.innerHTML = ''; return; }
+  box.innerHTML = '<strong>Unlocked Rewards:</strong> ' + list.map(cr => `<span class="pill amber" style="margin-right:4px">★ ${escapeHtml(cr.name)} (${cr.xp} XP)</span>`).join('');
+}
+function addCustomReward(){
+  const reqXp = Math.max(1, Number(document.getElementById('crXp').value) || 0);
+  const name = (document.getElementById('crName').value || '').trim();
+  const target = document.getElementById('crTarget').value;
+  if(!name){ document.getElementById('crStatus').textContent = 'Please enter a reward name.'; return; }
+  const list = getCustomRewards();
+  list.push({id: Date.now(), xp: reqXp, name, target});
+  localStorage.setItem('blf_custom_rewards', JSON.stringify(list));
+  document.getElementById('crXp').value = '';
+  document.getElementById('crName').value = '';
+  document.getElementById('crStatus').textContent = 'Custom reward added!';
+  renderCustomRewardsAdmin();
+  renderUnlockedRewards();
+}
+function deleteCustomReward(id){
+  const list = getCustomRewards().filter(cr => cr.id !== id);
+  localStorage.setItem('blf_custom_rewards', JSON.stringify(list));
+  renderCustomRewardsAdmin();
+  renderUnlockedRewards();
+}
+function renderCustomRewardsAdmin(){
+  const box = document.getElementById('customRewardsList');
+  if(!box) return;
+  const list = getCustomRewards();
+  if(!list.length){ box.innerHTML = '<p class="small">No custom rewards created yet.</p>'; return; }
+  const label = t => t==='student'?'Level 1 Only':t==='private'?'Level 3 & 4 Only':'Both (L1 + L3/4)';
+  box.innerHTML = '<table><tr><th>XP Needed</th><th>Reward</th><th>For</th><th></th></tr>' +
+    list.map(cr => `<tr><td>${cr.xp} XP</td><td>${escapeHtml(cr.name)}</td><td>${label(cr.target)}</td><td><button class="danger" style="padding:4px 8px;font-size:12px" onclick="deleteCustomReward(${cr.id})">Delete</button></td></tr>`).join('') + '</table>';
+}
+
+function showAdminTab(id, btn){
+  document.querySelectorAll('.admin-tab').forEach(el=>el.style.display='none');
+  document.getElementById('tab-'+id).style.display='block';
+  btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderRecordsTable(viewerRole){
+  const recs = getRecords();
+  let filtered = recs;
+  if(viewerRole === 'teacher'){
+    filtered = recs.filter(r => r.role === 'student');
+  }
+  const box = document.getElementById(viewerRole === 'teacher' ? 'teacherRecordsBox' : 'adminRecordsBox');
+  if(!filtered.length){ box.innerHTML = '<p class="small">No records recorded yet on this device.</p>'; return; }
+  box.innerHTML = '<table><tr><th>Time</th><th>User</th><th>Subject</th><th>Result</th><th>XP</th></tr>' +
+    filtered.slice(0, 100).map(r => `<tr><td>${escapeHtml(r.ts)}</td><td>${escapeHtml(r.user)}</td><td>${escapeHtml(r.subject||'Bio')} F${r.form||''}</td><td>${r.ok?'Correct':'Wrong'}</td><td>+${r.xp}</td></tr>`).join('') + '</table>';
+}
+function clearAllRecords(){
+  if(confirm('Clear all local activity records?')){ localStorage.removeItem('blf_records'); renderRecordsTable(activeRole); }
+}
+function loadAdminInputs(){
+  const p = getPasswords(), r = getRewards();
+  document.getElementById('pwdStudent').value = p.student;
+  document.getElementById('pwdTeacher').value = p.teacher;
+  document.getElementById('pwdAdmin').value = p.admin;
+  document.getElementById('pwdOwner').value = p.owner;
+  document.getElementById('xpCorrectInput').value = r.correctXp;
+  document.getElementById('xpAttemptInput').value = r.attemptXp;
+  document.getElementById('xpMilestoneInput').value = r.milestone;
+  document.getElementById('setHeadline').value = document.getElementById('siteHeadline').textContent;
+  document.getElementById('setTagline').value = document.getElementById('siteTagline').textContent;
+  renderCustomRewardsAdmin();
+  renderFormCompletionRewardsAdmin();
+  renderUpdateLogs();
+  renderCustomQuestionsList();
+}
+function savePasswords(){
+  localStorage.setItem('blf_pwds', JSON.stringify({
+    student: document.getElementById('pwdStudent').value,
+    teacher: document.getElementById('pwdTeacher').value,
+    admin: document.getElementById('pwdAdmin').value,
+    owner: document.getElementById('pwdOwner').value
+  }));
+  document.getElementById('pwdStatus').textContent = 'Passwords saved in this browser.';
+}
+function saveRewardSettings(){
+  localStorage.setItem('blf_rewards', JSON.stringify({
+    correctXp: Math.max(1, Number(document.getElementById('xpCorrectInput').value)||20),
+    attemptXp: Math.max(0, Number(document.getElementById('xpAttemptInput').value)||5),
+    milestone: Math.max(10, Number(document.getElementById('xpMilestoneInput').value)||100)
+  }));
+  document.getElementById('rewardStatus').textContent = 'Reward settings saved.';
+  updateXpUI();
+}
+function saveSiteSettings(){
+  document.getElementById('siteHeadline').textContent = document.getElementById('setHeadline').value;
+  document.getElementById('siteTagline').textContent = document.getElementById('setTagline').value;
+  document.getElementById('setStatus').textContent = 'Settings updated.';
+}
+function addCustomQuestion(){
+  const qs = getCustomQs();
+  qs.push({
+    subject: document.getElementById('newQSubject').value,
+    form: Number(document.getElementById('newQForm').value),
+    tag: document.getElementById('newQTag').value || 'KSSM Practice',
+    q: document.getElementById('newQText').value,
+    opts: [document.getElementById('newOpt0').value, document.getElementById('newOpt1').value, document.getElementById('newOpt2').value, document.getElementById('newOpt3').value],
+    correct: Number(document.getElementById('newQCorrect').value),
+    why: document.getElementById('newQWhy').value || 'Added by staff.'
+  });
+  localStorage.setItem('blf_custom_qs', JSON.stringify(qs));
+  document.getElementById('customQStatus').textContent = 'Question saved! It now appears in Mixed practice.';
+  document.getElementById('newQText').value = '';
+  document.getElementById('newOpt0').value = '';
+  document.getElementById('newOpt1').value = '';
+  document.getElementById('newOpt2').value = '';
+  document.getElementById('newOpt3').value = '';
+  document.getElementById('newQWhy').value = '';
+  renderCustomQuestionsList();
+}
+
+function questionsFor(chapter){
+  const base={q:chapter[2],opts:chapter[3],correct:chapter[4],why:chapter[5],tag:'KSSM Practice'};
+  const extras=(extraQuestions[chapter[0]]||[]).map(x=>({q:x[0],opts:x[1],correct:x[2],why:x[3],tag:'KSSM Practice'}));
+  return [base,...extras];
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function renderFormTabs(){
+  const forms = Object.keys(subjectsData[activeSubject]).map(Number).sort((a,b)=>a-b);
+  if(!forms.includes(form)) form = forms[0];
+  document.getElementById('formTabs').innerHTML = forms.map(f =>
+    `<button class="tab ${f===form?'active':''}" onclick="setForm(${f})">Form ${f}</button>`
+  ).join('');
+}
+function setSubject(subj){
+  activeSubject = subj;
+  mixed = false;
+  index = 0;
+  qIndex = 0;
+  renderFormTabs();
+  render();
+}
+function setForm(f){
+  mixed = false;
+  form = f;
+  index = 0;
+  qIndex = 0;
+  renderFormTabs();
+  render();
+}
+function render(){
+  const data = subjectsData[activeSubject];
+  const arr = mixed ? mixedItems : data[form];
+  const item = arr[index];
+  const qs = mixed ? null : questionsFor(item);
+  const q = mixed ? item : qs[qIndex];
+  const sName = subjectNames[activeSubject].toUpperCase();
+  document.getElementById('formLabel').textContent = mixed ? sName + ' · MIXED PRACTICE' : sName + ' · FORM ' + form;
+  document.getElementById('sourceTag').textContent = q.tag || 'KSSM Practice';
+  document.getElementById('lessonTitle').textContent = mixed ? item.chapter : item[0];
+  document.getElementById('lessonDesc').textContent = mixed ? 'Questions drawn from all forms of ' + subjectNames[activeSubject] + ' and custom staff additions.' : item[1];
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('count').textContent = mixed ? 'Mixed question ' + (index+1) + ' of ' + arr.length : 'Question ' + (qIndex+1) + ' of ' + qs.length + ' · Chapter ' + (index+1) + ' of ' + arr.length;
+  document.getElementById('score').textContent = score + ' / ' + attempts;
+  document.getElementById('bar').style.width = ((index+1)/arr.length*100) + '%';
+  document.getElementById('options').innerHTML = q.opts.map((o,i)=>`<button type="button" class="option" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</button>`).join('');
+  document.getElementById('feedback').innerHTML = '';
+  renderFormCompletionProgress();
+  answered = false;
+  document.getElementById('lessons').innerHTML = mixed
+    ? '<div class="small" style="padding:8px">Mixed practice draws from all available forms in ' + subjectNames[activeSubject] + '.</div>'
+    : arr.map((x,i)=>`<button class="lesson ${i===index?'active':''}" onclick="selectLesson(${i})"><small>LESSON ${String(i+1).padStart(2,'0')}</small>${x[0]}</button>`).join('');
+}
+function choose(n){
+  if(answered)return;answered=true;
+  const item=(mixed?mixedItems:subjectsData[activeSubject][form])[index];
+  const q=mixed?item:questionsFor(item)[qIndex];
+  const r = getRewards();
+  attempts++;const ok=n===q.correct;if(ok)score++;
+  const gained = ok ? r.correctXp : r.attemptXp;
+  xp += gained;
+  localStorage.setItem(progressKey(),JSON.stringify({score,attempts,xp,updated:new Date().toISOString()}));
+  saveRecord(activeRole, activeStudent, q.q, ok, gained);
+  if(!mixed){ markChapterAttempted(activeSubject, form, index); }
+  updateXpUI();
+  document.querySelectorAll('.option').forEach((b,i)=>{if(i===q.correct)b.classList.add('correct');else if(i===n)b.classList.add('wrong');});
+  document.getElementById('score').textContent=score+' / '+attempts;
+  document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'good':''}"><strong>${ok?'Correct! (+'+gained+' XP)':'Not quite. (+'+gained+' XP)'}</strong><br>${q.why}</div>`;
+}
+function nextQuestion(){
+  const arr=mixed?mixedItems:subjectsData[activeSubject][form];
+  if(mixed){index=(index+1)%arr.length;}else{const qs=questionsFor(arr[index]);if(qIndex+1<qs.length){qIndex++;}else{index=(index+1)%arr.length;qIndex=0;}}
+  render();
+}
+function resetQuestion(){render();}
+function selectLesson(i){if(mixed)return;index=i;qIndex=0;render();}
+function startMixed(){
+  mixed=true;index=0;qIndex=0;
+  const data = subjectsData[activeSubject];
+  const custom = getCustomQs().filter(c => !c.subject || c.subject === activeSubject).map(c=>({...c,chapter:'Custom Staff Question'}));
+  const allChapters = Object.values(data).flat();
+  mixedItems=[...custom, ...allChapters.flatMap(ch=>questionsFor(ch).map(q=>({...q,chapter:ch[0]})))];
+  render();
+}
+function exportMyProgress(){
+  const payload={app:'BioLatih Friends',version:15,student:activeStudent,role:activeRole,score,attempts,xp,updated:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='BioLatih-progress-'+activeStudent.replace(/[^a-z0-9_-]/gi,'_')+'.json';
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function importStaffProgress(event){
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const p=JSON.parse(String(reader.result||''));
+      if(p.app!=='BioLatih Friends'||typeof p.student!=='string')throw new Error('Invalid');
+      const pct=p.attempts?Math.round(p.score/p.attempts*100):0;
+      document.getElementById('staffImportSummary').innerHTML='<div class="feedback good"><strong>Progress file loaded</strong><br>Student: '+escapeHtml(p.student)+'<br>Score: '+p.score+' / '+p.attempts+' ('+pct+'%) · XP: '+(p.xp||0)+'</div>';
+    }catch(e){document.getElementById('staffImportSummary').textContent='Could not read this file.';}
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+function importProgressFile(event){
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const p=JSON.parse(String(reader.result||''));
+      if(p.app!=='BioLatih Friends')throw new Error('Invalid');
+      document.getElementById('importSummary').innerHTML='<div class="feedback good">Loaded: '+escapeHtml(p.student)+' — '+p.score+'/'+p.attempts+' (XP: '+(p.xp||0)+')</div>';
+    }catch(e){document.getElementById('importSummary').textContent='Could not read this file.';}
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+const DEFAULT_UPDATE_LOGS = [
+  {id: 1, version: 'V16', title: 'Update Log, XP Adjustment & Form Completion Rewards', notes: 'Added Update Log viewer/editor, XP adjustment tool, custom rewards for completing 1 form of a subject, and custom question creation for Levels 2, 3 & 4.', ts: new Date().toLocaleDateString()},
+  {id: 2, version: 'V15', title: 'Multi-Subject KSSM Hub Expansion', notes: 'Expanded Biology, Physics, Chemistry, Mathematics, Science, and History question banks.', ts: new Date().toLocaleDateString()}
+];
+
+function getUpdateLogs(){ try{ return JSON.parse(localStorage.getItem('blf_update_logs')) || DEFAULT_UPDATE_LOGS; }catch(e){ return DEFAULT_UPDATE_LOGS; } }
+function getFormCompletionRewards(){ try{ return JSON.parse(localStorage.getItem('blf_form_rewards')) || []; }catch(e){ return []; } }
+function getCompletedChaptersMap(){ try{ return JSON.parse(localStorage.getItem(progressKey() + ':done')) || {}; }catch(e){ return {}; } }
+function saveCompletedChaptersMap(map){ localStorage.setItem(progressKey() + ':done', JSON.stringify(map)); }
+
+function mountCustomQuestionBox(role){
+  const box = document.getElementById('customQuestionCreatorBox');
+  if(!box) return;
+  if(role === 'teacher'){
+    document.getElementById('teacherCustomQMount').appendChild(box);
+  } else if(role === 'admin' || role === 'owner'){
+    document.getElementById('privateCustomQMount').appendChild(box);
+  }
+  renderCustomQuestionsList();
+}
+
+function renderCustomQuestionsList(){
+  const box = document.getElementById('customQuestionsList');
+  if(!box) return;
+  const qs = getCustomQs();
+  if(!qs.length){ box.innerHTML = '<p class="small">No custom questions saved yet.</p>'; return; }
+  box.innerHTML = '<table><tr><th>Subject</th><th>Form</th><th>Question</th><th></th></tr>' +
+    qs.map((item, idx) => `<tr><td>${escapeHtml(subjectNames[item.subject]||item.subject)}</td><td>F${escapeHtml(item.form)}</td><td>${escapeHtml(item.q)}</td><td><button class="danger" style="padding:4px 8px;font-size:12px" onclick="deleteCustomQuestion(${idx})">Delete</button></td></tr>`).join('') + '</table>';
+}
+
+function deleteCustomQuestion(idx){
+  const qs = getCustomQs();
+  qs.splice(idx, 1);
+  localStorage.setItem('blf_custom_qs', JSON.stringify(qs));
+  renderCustomQuestionsList();
+}
+
+function addUpdateLogEntry(){
+  const ver = (document.getElementById('logVersion').value || 'V16').trim();
+  const title = (document.getElementById('logTitle').value || '').trim();
+  const notes = (document.getElementById('logNotes').value || '').trim();
+  if(!title || !notes){ document.getElementById('logStatus').textContent = 'Please enter both a title and update details.'; return; }
+  const logs = getUpdateLogs();
+  logs.unshift({id: Date.now(), version: ver, title, notes, ts: new Date().toLocaleDateString()});
+  localStorage.setItem('blf_update_logs', JSON.stringify(logs));
+  document.getElementById('logTitle').value = '';
+  document.getElementById('logNotes').value = '';
+  document.getElementById('logStatus').textContent = 'Update log entry posted!';
+  renderUpdateLogs();
+}
+
+function deleteUpdateLogEntry(id){
+  const logs = getUpdateLogs().filter(l => l.id !== id);
+  localStorage.setItem('blf_update_logs', JSON.stringify(logs));
+  renderUpdateLogs();
+}
+
+function renderUpdateLogs(){
+  const logs = getUpdateLogs();
+  const disp = document.getElementById('updateLogDisplay');
+  if(disp){
+    disp.innerHTML = logs.map(l => `<div style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="pill" style="margin-right:6px">${escapeHtml(l.version)}</span><strong>${escapeHtml(l.title)}</strong> <span class="small">(${escapeHtml(l.ts)})</span><div class="small">${escapeHtml(l.notes)}</div></div>`).join('');
+  }
+  const adminBox = document.getElementById('adminUpdateLogList');
+  if(adminBox){
+    adminBox.innerHTML = '<table><tr><th>Ver</th><th>Update</th><th>Date</th><th></th></tr>' +
+      logs.map(l => `<tr><td>${escapeHtml(l.version)}</td><td><strong>${escapeHtml(l.title)}</strong><div class="small">${escapeHtml(l.notes)}</div></td><td>${escapeHtml(l.ts)}</td><td><button class="danger" style="padding:4px 8px;font-size:12px" onclick="deleteUpdateLogEntry(${l.id})">Delete</button></td></tr>`).join('') + '</table>';
+  }
+}
+
+function applyXpAdjustment(){
+  const rawTarget = (document.getElementById('xpAdjUser').value || '').trim();
+  const delta = parseInt(document.getElementById('xpAdjDelta').value, 10);
+  const reason = (document.getElementById('xpAdjReason').value || 'Manual XP adjustment').trim();
+  if(isNaN(delta) || delta === 0){
+    document.getElementById('xpAdjStatus').textContent = 'Enter a non-zero whole number for XP adjustment.';
+    return;
+  }
+  if(!rawTarget || rawTarget.toLowerCase() === activeStudent.toLowerCase()){
+    xp = Math.max(0, xp + delta);
+    localStorage.setItem(progressKey(), JSON.stringify({score, attempts, xp, updated: new Date().toISOString()}));
+    saveRecord(activeRole, activeStudent, '[XP Adjust] ' + reason, delta > 0, delta);
+    updateXpUI();
+    document.getElementById('xpAdjStatus').textContent = `Adjusted ${activeStudent}'s XP by ${delta > 0 ? '+' + delta : delta} (Now ${xp} XP).`;
+    return;
+  }
+  const targetKey = 'blf_prog:student:' + rawTarget.toLowerCase();
+  let existing = {score: 0, attempts: 0, xp: 0};
+  try{ existing = JSON.parse(localStorage.getItem(targetKey) || 'null') || existing; }catch(e){}
+  existing.xp = Math.max(0, (existing.xp || 0) + delta);
+  existing.updated = new Date().toISOString();
+  localStorage.setItem(targetKey, JSON.stringify(existing));
+  saveRecord('student', rawTarget, '[XP Adjust by ' + activeStudent + '] ' + reason, delta > 0, delta);
+  document.getElementById('xpAdjStatus').textContent = `Adjusted ${rawTarget}'s XP by ${delta > 0 ? '+' + delta : delta} (Now ${existing.xp} XP).`;
+}
+
+function addFormCompletionReward(){
+  const subj = document.getElementById('fcrSubject').value;
+  const frm = Number(document.getElementById('fcrForm').value);
+  const bonusXp = Math.max(0, Number(document.getElementById('fcrBonusXp').value) || 0);
+  const name = (document.getElementById('fcrName').value || '').trim();
+  if(!name){ document.getElementById('fcrStatus').textContent = 'Please enter a reward name.'; return; }
+  const list = getFormCompletionRewards();
+  list.push({id: Date.now(), subject: subj, form: frm, bonusXp, name});
+  localStorage.setItem('blf_form_rewards', JSON.stringify(list));
+  document.getElementById('fcrName').value = '';
+  document.getElementById('fcrStatus').textContent = 'Form completion reward saved!';
+  renderFormCompletionRewardsAdmin();
+  renderFormCompletionProgress();
+}
+
+function deleteFormCompletionReward(id){
+  const list = getFormCompletionRewards().filter(r => r.id !== id);
+  localStorage.setItem('blf_form_rewards', JSON.stringify(list));
+  renderFormCompletionRewardsAdmin();
+  renderFormCompletionProgress();
+}
+
+function renderFormCompletionRewardsAdmin(){
+  const box = document.getElementById('formCompletionRewardsList');
+  if(!box) return;
+  const list = getFormCompletionRewards();
+  if(!list.length){ box.innerHTML = '<p class="small">No form completion rewards created yet.</p>'; return; }
+  box.innerHTML = '<table><tr><th>Scope</th><th>Reward</th><th>Bonus XP</th><th></th></tr>' +
+    list.map(r => {
+      const sLabel = r.subject === 'any' ? 'Any Subject' : (subjectNames[r.subject] || r.subject);
+      return `<tr><td>${escapeHtml(sLabel)} · Form ${escapeHtml(r.form)}</td><td>${escapeHtml(r.name)}</td><td>+${escapeHtml(r.bonusXp)} XP</td><td><button class="danger" style="padding:4px 8px;font-size:12px" onclick="deleteFormCompletionReward(${r.id})">Delete</button></td></tr>`;
+    }).join('') + '</table>';
+}
+
+function isSubjectFormCompleted(subjKey, frmNum){
+  const subjForms = subjectsData[subjKey];
+  if(!subjForms || !subjForms[frmNum]) return false;
+  const chapters = subjForms[frmNum];
+  const doneMap = getCompletedChaptersMap();
+  return chapters.every((_, idx) => Boolean(doneMap[subjKey + ':' + frmNum + ':' + idx]));
+}
+
+function markChapterAttempted(subjKey, frmNum, chIdx){
+  if(mixed) return;
+  const doneMap = getCompletedChaptersMap();
+  const key = subjKey + ':' + frmNum + ':' + chIdx;
+  if(!doneMap[key]){
+    doneMap[key] = true;
+    saveCompletedChaptersMap(doneMap);
+  }
+  const claimedKey = progressKey() + ':claimed_forms';
+  let claimed = [];
+  try{ claimed = JSON.parse(localStorage.getItem(claimedKey) || '[]'); }catch(e){}
+  const fRewards = getFormCompletionRewards();
+  let awardedText = '';
+  for(const r of fRewards){
+    const matchesSubj = (r.subject === 'any' && isSubjectFormCompleted(subjKey, r.form)) || (r.subject === subjKey && Number(r.form) === frmNum && isSubjectFormCompleted(subjKey, frmNum));
+    const claimId = r.id + ':' + subjKey + ':' + frmNum;
+    if(matchesSubj && !claimed.includes(claimId)){
+      claimed.push(claimId);
+      if(r.bonusXp > 0){
+        xp += r.bonusXp;
+        localStorage.setItem(progressKey(), JSON.stringify({score, attempts, xp, updated: new Date().toISOString()}));
+        updateXpUI();
+      }
+      awardedText += ` 🎉 Unlocked "${r.name}" (+${r.bonusXp} XP)!`;
+    }
+  }
+  localStorage.setItem(claimedKey, JSON.stringify(claimed));
+  renderFormCompletionProgress(awardedText);
+}
+
+function renderFormCompletionProgress(extraBanner){
+  const box = document.getElementById('formCompletionBox');
+  if(!box) return;
+  const chapters = (subjectsData[activeSubject] && subjectsData[activeSubject][form]) || [];
+  const doneMap = getCompletedChaptersMap();
+  const doneCount = chapters.filter((_, idx) => Boolean(doneMap[activeSubject + ':' + form + ':' + idx])).length;
+  const completed = chapters.length > 0 && doneCount === chapters.length;
+  const matchingRewards = getFormCompletionRewards().filter(r => r.subject === activeSubject && Number(r.form) === Number(form));
+  let html = `<strong>${escapeHtml(subjectNames[activeSubject])} Form ${form} Chapters:</strong> ${doneCount} / ${chapters.length} practiced` + (completed ? ' <span class="pill green">Form Completed!</span>' : '');
+  if(matchingRewards.length){
+    html += ' · ' + matchingRewards.map(r => `<span class="pill amber">${escapeHtml(r.name)} (+${r.bonusXp} XP)</span>`).join(' ');
+  }
+  if(extraBanner){
+    html += `<div class="feedback good" style="margin-top:6px">${escapeHtml(extraBanner)}</div>`;
+  }
+  box.innerHTML = html;
+}
+
+renderUpdateLogs();
+renderFormCompletionProgress();
+renderFormTabs();
+render();
+</script></body></html>
