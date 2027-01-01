@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioLatih Friends — KSSM Multi-Subject Hub (V15)</title>
+<style>
+:root{--ink:#17233b;--muted:#64748b;--bg:#f4f7fb;--card:#fff;--line:#e5eaf2;--blue:#3157c8;--pale:#edf2ff;--green:#16835d;--amber:#b45309;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#203d91,#5378df);color:white;padding:24px 18px 28px}
+.wrap{max-width:1080px;margin:auto;padding:0 16px}header .wrap{padding:0 4px}
+.brand{font-weight:800;letter-spacing:.2px;font-size:22px;cursor:pointer;user-select:none}.tag{opacity:.88;font-size:12px;letter-spacing:1.3px;margin-top:3px}
+h1{font-size:clamp(25px,5vw,36px);margin:17px 0 4px}.sub{opacity:.9;margin:0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{background:#ffffff20;border:1px solid #ffffff35;padding:8px 12px;border-radius:12px;font-size:13px}
+main{display:grid;grid-template-columns:280px 1fr;gap:18px;padding-top:20px;padding-bottom:40px}
+.panel,.content{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 18px #17233b08}
+.panel{padding:16px;height:max-content}.content{padding:clamp(16px,3vw,26px);min-height:460px}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:14px 0 8px}.small{color:var(--muted);font-size:13px}
+select,input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:white;color:var(--ink);margin:6px 0 12px}
+.tabs{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}.tab,button{border:0;border-radius:10px;padding:10px 13px;font:600 14px system-ui;cursor:pointer}
+.tab{background:#f0f3f9;color:var(--muted);flex:1;min-width:64px}.tab.active{background:var(--pale);color:var(--blue)}
+.lesson-list{display:grid;gap:6px;max-height:480px;overflow:auto}.lesson{width:100%;text-align:left;background:white;color:var(--ink);border:1px solid transparent;padding:9px 10px;border-radius:9px;font-weight:500}
+.lesson:hover,.lesson.active{background:var(--pale);border-color:#d6e0ff;color:var(--blue)}
+.lesson small{display:block;color:var(--muted);font-size:11px}
+.primary{background:var(--blue);color:white}.secondary{background:#eef2f8;color:var(--ink)}.danger{background:#fef3f2;color:var(--red)}
+.pill{display:inline-block;background:#edf2ff;color:var(--blue);border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700}
+.pill.green{background:#effaf5;color:var(--green)}.pill.amber{background:#fef3c7;color:var(--amber)}
+.question{border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.options{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px;min-height:40px}.option{display:block;width:100%;text-align:left;background:#f7f9fc;border:1px solid var(--line);color:var(--ink);font-weight:600;padding:13px 14px;min-height:46px}
+.option.selected{border-color:var(--blue);background:var(--pale)}.option.correct{border-color:#72c5a2;background:#effaf5}.option.wrong{border-color:#e7a1a1;background:#fff3f3}
+.feedback{padding:12px;border-radius:10px;margin-top:12px;background:#f1f5f9}.feedback.good{background:#effaf5;color:#126344}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.progress{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:10px 0 16px}.bar{height:100%;background:var(--green);width:0;transition:width .3s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 24px}
+.account{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:0 0 12px;font-size:13px;flex-wrap:wrap}
+.account button{padding:7px 10px;font-size:12px}
+.welcome{position:fixed;inset:0;background:#f4f7fb;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
+.welcome-card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 40px #17233b18;padding:24px;width:min(100%,420px)}
+.welcome-card h2{font-size:24px;margin:0 0 8px}.welcome-card p{color:var(--muted);font-size:14px}
+.welcome-card .primary{width:100%}
+.privacy-note{font-size:12px;color:var(--muted);background:#f5f7fb;padding:10px;border-radius:10px;margin-top:12px}
+.xp-bar{display:flex;align-items:center;gap:10px;background:#edf2ff;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:13px}
+.xp-track{flex:1;height:10px;background:#d6e0ff;border-radius:99px;overflow:hidden}
+.xp-fill{height:100%;background:var(--blue);width:0;transition:width .3s}
+.subject-bar{background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.3);border-radius:14px;padding:10px 12px;margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.subject-bar label{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.subject-bar select{margin:0;width:auto;min-width:190px;flex:1;padding:8px 12px;border-radius:9px;border:0;font-weight:600;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+th{background:#f7f9fc;font-weight:700}
+@media(max-width:760px){main{grid-template-columns:1fr}.lesson-list{max-height:250px}.panel{order:1}.content{order:2}}
+</style></head>
+<body>
+<div class="welcome" id="welcome">
+  <div class="welcome-card">
+    <div class="brand" id="privateAccessTrigger" onclick="revealPrivateAccess()" title="BioLatih Friends">✳ BioLatih Friends</div>
+    <h2>Welcome to KSSM Practice Hub</h2>
+    <p>Select your account type and enter the password provided to you.</p>
+    <label for="accessRole"><strong>Access level</strong></label>
+    <select id="accessRole" onchange="updateLoginFields()">
+      <option value="student">Level 1 — Student</option>
+      <option value="teacher" id="teacherOption" hidden>Level 2 — Teacher</option>
+      <option value="admin" id="privateAdminOption" hidden>Level 3 — Hegaa Only</option>
+      <option value="owner" id="privateOwnerOption" hidden>Level 4 — KaiBoon Only</option>
+    </select>
+    <div id="studentNameWrap">
+      <label for="studentName"><strong>Your name or nickname</strong></label>
+      <input id="studentName" type="text" maxlength="40" autocomplete="nickname" placeholder="Enter your name" onkeydown="if(event.key==='Enter') enterPractice()">
+    </div>
+    <label for="accessPassword"><strong id="passwordLabel">Student password</strong></label>
+    <input id="accessPassword" type="password" autocomplete="current-password" placeholder="Enter password" onkeydown="if(event.key==='Enter') enterPractice()">
+    <p id="loginError" class="small" role="alert" style="display:none;color:#b42318">That password is not correct. Please try again.</p>
+    <button class="primary" onclick="enterPractice()">Enter BioLatih Friends</button>
+    <div class="privacy-note">BioLatih Friends V15 · KSSM Multi-Subject Edition · Local browser storage prototype. Student records are visible to Teacher (Level 2) and Private Staff. Private staff records are hidden from Level 1 and Level 2.</div>
+  </div>
+</div>
+
+<header><div class="wrap">
+<div class="account">
+  <span id="helloUser">Student practice</span>
+  <span class="pill" id="headerXpBadge">0 XP</span>
+  <button class="secondary" onclick="changeUser()">Switch account / lock</button>
+</div>
+<div class="brand">✳ BioLatih Friends</div><div class="tag" id="siteTagline">KSSM MALAYSIA · MULTI-SUBJECT HUB · V15</div>
+<h1 id="siteHeadline">Learn KSSM subjects, one lesson at a time.</h1><p class="sub">An independent, student-made revision space for Biology, Physics, Chemistry, History, Mathematics &amp; Science.</p>
+<div class="subject-bar">
+  <label for="subjectSelect">Active Subject:</label>
+  <select id="subjectSelect" onchange="setSubject(this.value)">
+    <option value="biology">Biology (Form 4–5)</option>
+    <option value="physics">Physics (Form 4–5)</option>
+    <option value="chemistry">Chemistry (Form 4–5)</option>
+    <option value="history">History / Sejarah (Form 2–5)</option>
+    <option value="math">Mathematics (Form 1–5)</option>
+    <option value="science">Science (Form 2–5)</option>
+  </select>
+</div>
+<div class="stats">
+  <span class="stat" id="activeSubjectStat">6 KSSM subjects</span>
+  <span class="stat" id="totalQStat">Fast single-file hub</span>
+  <span class="stat">XP &amp; Rewards</span>
+  <span class="stat">Instant feedback</span>
+</div>
+</div></header>
+
+<noscript><div style="margin:12px auto;max-width:1080px;padding:14px 18px;background:#fff4d6;color:#704b00;border:1px solid #edcf83;border-radius:12px">Interactive practice needs JavaScript enabled. Open this HTML file in Google Chrome or another full browser.</div></noscript>
+
+<section id="staffPortal" class="wrap" style="display:none;padding-top:18px">
+  <div class="content">
+    <div class="row">
+      <h2 id="staffTitle">Staff portal</h2>
+      <span class="pill" id="staffRoleBadge">STAFF</span>
+    </div>
+    <p id="staffDescription" class="small"></p>
+
+    <div id="teacherTools" style="display:none">
+      <h3>Student Activity Records (Level 1 Only)</h3>
+      <p class="small">View recorded activity from Level 1 students on this device or import a student's exported JSON file. Level 3 and Level 4 private records are never shown here.</p>
+      <div class="row" style="margin-bottom:8px">
+        <button class="secondary" onclick="renderRecordsTable('teacher')">Refresh Student Records</button>
+        <input id="staffProgressImport" type="file" accept="application/json,.json" style="width:auto;margin:0" onchange="importStaffProgress(event)">
+      </div>
+      <div id="staffImportSummary" aria-live="polite"></div>
+      <div id="teacherRecordsBox"></div>
+    </div>
+
+    <div id="privateStaffTools" style="display:none">
+      <div class="tabs">
+        <button class="tab active" onclick="showAdminTab('records', this)">Records</button>
+        <button class="tab" onclick="showAdminTab('questions', this)">Questions</button>
+        <button class="tab" onclick="showAdminTab('users', this)">Users &amp; Passwords</button>
+        <button class="tab" onclick="showAdminTab('rewards', this)">XP &amp; Rewards</button>
+        <button class="tab" onclick="showAdminTab('settings', this)">Settings</button>
+      </div>
+
+      <div id="tab-records" class="admin-tab">
+        <h3>Activity Records</h3>
+        <p class="small" id="recordsScopeNote"></p>
+        <button class="secondary" onclick="renderRecordsTable(activeRole)">Refresh Records</button>
+        <button class="danger" onclick="clearAllRecords()">Clear Local Records</button>
+        <div id="adminRecordsBox"></div>
+      </div>
+
+      <div id="tab-questions" class="admin-tab" style="display:none">
+        <h3>Add Custom Question (Any KSSM Subject)</h3>
+        <div class="row">
+          <div style="flex:1;min-width:140px"><label class="small">Subject</label>
+            <select id="newQSubject">
+              <option value="biology">Biology</option>
+              <option value="physics">Physics</option>
+              <option value="chemistry">Chemistry</option>
+              <option value="history">History</option>
+              <option value="math">Mathematics</option>
+              <option value="science">Science</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:110px"><label class="small">Form</label>
+            <select id="newQForm">
+              <option value="1">Form 1</option>
+              <option value="2">Form 2</option>
+              <option value="3">Form 3</option>
+              <option value="4" selected>Form 4</option>
+              <option value="5">Form 5</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:150px"><label class="small">Source Tag</label><input id="newQTag" type="text" placeholder="e.g. KSSM Trial" value="KSSM Practice"></div>
+        </div>
+        <label class="small">Question text</label><input id="newQText" type="text" placeholder="Enter question...">
+        <div class="row">
+          <input id="newOpt0" placeholder="Option A" style="flex:1;min-width:140px">
+          <input id="newOpt1" placeholder="Option B" style="flex:1;min-width:140px">
+        </div>
+        <div class="row">
+          <input id="newOpt2" placeholder="Option C" style="flex:1;min-width:140px">
+          <input id="newOpt3" placeholder="Option D" style="flex:1;min-width:140px">
+        </div>
+        <div class="row">
+          <div style="flex:1"><label class="small">Correct Option</label><select id="newQCorrect"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+          <div style="flex:2"><label class="small">Explanation</label><input id="newQWhy" type="text" placeholder="Why is this correct?"></div>
+        </div>
+        <button class="primary" onclick="addCustomQuestion()">Save Question</button>
+        <p class="small" id="customQStatus"></p>
+      </div>
+
+      <div id="tab-users" class="admin-tab" style="display:none">
+        <h3>Manage Passwords (Saved in this browser)</h3>
+        <label class="small">Level 1 — Student Password</label><input id="pwdStudent" type="text">
+        <label class="small">Level 2 — Teacher Password</label><input id="pwdTeacher" type="text">
+        <label class="small">Level 3 — Hegaa Only Password</label><input id="pwdAdmin" type="text">
+        <label class="small">Level 4 — KaiBoon Only Password</label><input id="pwdOwner" type="text">
+        <button class="primary" onclick="savePasswords()">Save Passwords</button>
+        <p class="small" id="pwdStatus"></p>
+      </div>
+
+      <div id="tab-rewards" class="admin-tab" style="display:none">
+        <h3>XP &amp; Reward Thresholds</h3>
+        <label class="small">XP per correct answer</label><input id="xpCorrectInput" type="number" min="1" value="20">
+        <label class="small">XP per attempt (wrong answer)</label><input id="xpAttemptInput" type="number" min="0" value="5">
+        <label class="small">Reward milestone (XP needed per badge)</label><input id="xpMilestoneInput" type="number" min="10" value="100">
+        <button class="primary" onclick="saveRewardSettings()">Save Reward Settings</button>
+        <p class="small" id="rewardStatus"></p>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+        <h3>Custom XP Rewards (Level 3 &amp; 4 Only)</h3>
+        <p class="small">Create custom rewards that unlock when a user reaches a specific XP amount. Choose who receives each reward.</p>
+        <div class="row">
+          <div style="flex:1;min-width:120px"><label class="small">Required XP</label><input id="crXp" type="number" min="1" placeholder="e.g. 200"></div>
+          <div style="flex:2;min-width:180px"><label class="small">Reward Name / Message</label><input id="crName" type="text" placeholder="e.g. KSSM Champion Badge"></div>
+        </div>
+        <label class="small">Who gets this reward?</label>
+        <select id="crTarget">
+          <option value="student">Level 1 Only (Students)</option>
+          <option value="private">Level 3 &amp; 4 Only (Hegaa Only &amp; KaiBoon Only)</option>
+          <option value="both">Both (Level 1 + Level 3 &amp; 4)</option>
+        </select>
+        <button class="primary" onclick="addCustomReward()">Add Custom Reward</button>
+        <p class="small" id="crStatus"></p>
+        <div id="customRewardsList"></div>
+      </div>
+
+      <div id="tab-settings" class="admin-tab" style="display:none">
+        <h3>Website Settings</h3>
+        <label class="small">Header Headline</label><input id="setHeadline" type="text">
+        <label class="small">Header Tagline</label><input id="setTagline" type="text">
+        <button class="primary" onclick="saveSiteSettings()">Save Settings</button>
+        <p class="small" id="setStatus"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="practiceMain">
+<aside class="panel">
+<h2>Choose a lesson</h2>
+<div class="tabs" id="formTabs"></div>
+<div class="lesson-list" id="lessons"></div>
+</aside>
+<section class="content">
+<div class="row"><span class="pill" id="formLabel">BIOLOGY · FORM 4</span><span class="pill amber" id="sourceTag">KSSM Practice</span><span class="small" id="count">Question 1</span></div>
+<div class="xp-bar">
+  <strong>XP: <span id="xpVal">0</span></strong>
+  <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+  <span id="rewardBadge" class="pill green">Starter</span>
+</div>
+<div id="unlockedRewardsBox" class="small" style="margin:6px 0 10px"></div>
+<div class="row" style="margin:10px 0 4px;flex-wrap:wrap">
+  <span class="small">Session score: <strong id="score">0 / 0</strong></span>
+  <div style="display:flex;gap:7px;flex-wrap:wrap">
+    <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="startMixed()">Mixed practice</button>
+    <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="exportMyProgress()">Export my progress</button>
+    <button class="secondary" style="padding:7px 10px;font-size:12px" onclick="document.getElementById('progressImport').click()">Import progress file</button>
+    <input id="progressImport" type="file" accept="application/json,.json" style="display:none" onchange="importProgressFile(event)">
+  </div>
+</div>
+<div id="importSummary" class="small" aria-live="polite"></div>
+<h2 id="lessonTitle" style="margin-top:12px">Introduction to Biology and Laboratory Rules</h2>
+<p class="small" id="lessonDesc">Choose a lesson to begin your practice.</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="question">
+<div class="small">PRACTICE QUESTION · SELECT ONE ANSWER</div>
+<h3 id="qtext">Which statement best describes biology?</h3>
+<div class="options" id="options"></div>
+<div id="feedback" aria-live="polite"></div>
+</div>
+<div class="row"><button class="secondary" onclick="resetQuestion()">Try again</button><button class="primary" onclick="nextQuestion()">Next question →</button></div>
+<p class="small" style="margin-top:18px">BioLatih Friends V15 · KSSM Multi-Subject Hub. Progress and XP are saved locally in this browser.</p>
+</section></main>
+<footer>BioLatih Friends V15 · Independent student revision website · Not affiliated with any tuition centre or school.</footer>
+
+<script>
+const subjectNames = {
+  biology: 'Biology',
+  physics: 'Physics',
+  chemistry: 'Chemistry',
+  history: 'History (Sejarah)',
+  math: 'Mathematics',
+  science: 'Science'
+};
+
+const subjectsData = {
+  biology: {
+    4:[
+      ["Introduction to Biology and Laboratory Rules","The study of living things and safe scientific practice.","Which statement best describes biology?",["The study of living organisms","The study of rocks and minerals","The study of planets","The study of chemical elements"],0,"Biology is the scientific study of living organisms and life processes."],
+      ["Cell Biology and Organisation","Cells, tissues, organs and organ systems.","Which level of organisation is made up of similar cells working together?",["Organ","Tissue","Organ system","Organism"],1,"A tissue consists of a group of similar cells working together to perform a function."],
+      ["Movement of Substances Across a Plasma Membrane","Diffusion, osmosis and active transport.","Which process is the net movement of water through a selectively permeable membrane?",["Diffusion","Osmosis","Active transport","Transpiration"],1,"Osmosis is the net movement of water molecules through a selectively permeable membrane from higher water potential to lower water potential."],
+      ["Chemical Composition in a Cell","Water, carbohydrates, proteins, lipids and nucleic acids.","Which element is present in all organic compounds?",["Carbon","Sodium","Calcium","Iron"],0,"Organic compounds contain carbon, usually bonded with hydrogen and other elements."],
+      ["Metabolism and Enzymes","Enzyme action and factors affecting enzyme activity.","What is the main role of an enzyme in a biochemical reaction?",["Increase activation energy","Act as a biological catalyst","Become the final product","Stop all chemical reactions"],1,"Enzymes are biological catalysts that speed up reactions by lowering activation energy."],
+      ["Cell Division","Mitosis and meiosis.","Which process produces two genetically identical daughter cells?",["Meiosis","Mitosis","Fertilisation","Mutation"],1,"Mitosis produces two daughter cells that are genetically identical to the parent cell."],
+      ["Cellular Respiration","Energy release in cells.","Which molecule is the main energy currency used by cells?",["DNA","ATP","Starch","Cellulose"],1,"ATP stores and transfers usable energy for cellular activities."],
+      ["Respiratory Systems in Humans and Animals","Gas exchange and respiratory adaptations.","Where does gas exchange occur in human lungs?",["Trachea","Bronchi","Alveoli","Larynx"],2,"Alveoli have thin walls and a large surface area for efficient gas exchange."],
+      ["Nutrition and Digestive System in Humans","Digestion, absorption and assimilation.","Which enzyme breaks down starch into maltose?",["Amylase","Lipase","Pepsin","Trypsin"],0,"Amylase catalyses the breakdown of starch into maltose."],
+      ["Transport in Humans and Animals","Blood, blood vessels and circulation.","Which blood component transports oxygen?",["Platelets","Red blood cells","Plasma proteins only","White blood cells"],1,"Red blood cells contain haemoglobin, which binds and transports oxygen."],
+      ["Immunity in Humans","Body defence and immune responses.","Which cells are mainly responsible for producing antibodies?",["Red blood cells","Platelets","B lymphocytes","Muscle cells"],2,"B lymphocytes can differentiate into plasma cells that secrete antibodies."],
+      ["Coordination and Response in Humans","Nervous and endocrine coordination.","Which structure is the basic functional unit of the nervous system?",["Neuron","Alveolus","Nephron","Villus"],0,"A neuron is a specialised cell that transmits nerve impulses."],
+      ["Homeostasis and the Human Urinary System","Internal balance and urine formation.","Which organ filters blood to produce urine?",["Liver","Kidney","Lung","Pancreas"],1,"The kidneys filter blood and regulate water and ion balance."],
+      ["Support and Movement in Humans and Animals","Skeleton, joints and muscles.","What connects a muscle to a bone?",["Ligament","Tendon","Cartilage","Synovial fluid"],1,"A tendon connects muscle to bone."],
+      ["Sexual Reproduction, Development and Growth in Humans and Animals","Reproduction, development and growth.","Where does fertilisation normally occur in humans?",["Uterus","Oviduct","Vagina","Cervix"],1,"Fertilisation normally occurs in the oviduct (Fallopian tube)."]
+    ],
+    5:[
+      ["Organisation of Plant Tissues and Growth","Plant tissues, meristems and growth.","Which tissue is responsible for plant growth in length?",["Meristem","Epidermis","Xylem vessel","Phloem"],0,"Apical meristems at root and shoot tips enable primary growth in length."],
+      ["Leaf Structure and Function","Leaf adaptations and photosynthesis.","Which leaf tissue contains many chloroplasts for photosynthesis?",["Palisade mesophyll","Upper epidermis only","Xylem","Guard cell wall"],0,"Palisade mesophyll cells contain many chloroplasts and are a major site of photosynthesis."],
+      ["Nutrition in Plants","Photosynthesis and mineral nutrition.","Which gas is used by plants during photosynthesis?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2,"Plants use carbon dioxide and water to produce glucose during photosynthesis."],
+      ["Transport in Plants","Transport of water, minerals and organic substances.","Which tissue transports water and mineral salts from roots?",["Phloem","Xylem","Epidermis","Cambium"],1,"Xylem transports water and mineral salts mainly from roots towards the leaves."],
+      ["Response in Plants","Plant hormones and tropisms.","A shoot bending towards light is an example of:",["Geotropism","Phototropism","Hydrotropism","Thigmotropism"],1,"Phototropism is a growth response to light."],
+      ["Sexual Reproduction in Flowering Plants","Flower structures, pollination and fertilisation.","Which flower part receives pollen grains?",["Anther","Stigma","Ovary","Filament"],1,"The stigma is the receptive surface where pollen grains land."],
+      ["Adaptations of Plants in Different Habitats","Plant adaptations to environmental conditions.","A plant adapted to dry conditions is called a:",["Hydrophyte","Xerophyte","Mesophyte","Halophyte"],1,"Xerophytes have adaptations that help reduce water loss in dry habitats."],
+      ["Biodiversity","Classification and importance of biodiversity.","What does biodiversity describe?",["Variety of life","Only the number of trees","Weather patterns","Soil acidity"],0,"Biodiversity refers to the variety of living organisms at different levels."],
+      ["Ecosystem","Interactions, energy flow and ecological relationships.","Which organisms form the first trophic level in most ecosystems?",["Primary consumers","Producers","Secondary consumers","Decomposers only"],1,"Producers capture energy, usually from sunlight, and form the first trophic level."],
+      ["Environmental Sustainability","Conservation and sustainable practices.","Which action best supports sustainable resource use?",["Wasting clean water","Reducing and reusing materials","Destroying habitats","Increasing single-use waste"],1,"Reducing and reusing materials helps conserve resources and reduce waste."],
+      ["Inheritance","Genes, chromosomes and inheritance patterns.","What is the basic unit of inheritance?",["Gene","Tissue","Organ","Enzyme"],0,"A gene is a DNA sequence that contributes to an inherited characteristic."],
+      ["Variation","Continuous and discontinuous variation.","Which is an example of discontinuous variation in humans?",["Height","Body mass","Blood group","Hand span"],2,"Blood groups fall into distinct categories, making them an example of discontinuous variation."],
+      ["Genetic Technology","Applications and considerations of genetic technology.","What is genetic engineering?",["Changing an organism's genetic material using technology","Measuring an organism's height","Classifying organisms by habitat","Observing cells with a microscope"],0,"Genetic engineering involves modifying genetic material using biotechnology."]
+    ]
+  },
+  physics: {
+    4:[
+      ["Measurement","Base and derived quantities in KSSM Physics.","Which of the following is an SI base quantity?",["Force","Velocity","Electric current","Energy"],2,"Electric current (ampere, A) is one of the seven SI base quantities."],
+      ["Force and Motion I","Linear motion, graphs, and Newton's laws.","What is the SI unit of acceleration?",["m s⁻¹","m s⁻²","N s","kg m s⁻¹"],1,"Acceleration is the rate of change of velocity, measured in m s⁻²."],
+      ["Gravitation","Newton's Universal Law of Gravitation and Kepler's laws.","If the distance between two masses is doubled, the gravitational force becomes:",["2 times larger","Half as large","One quarter as large","4 times larger"],2,"By the inverse square law (F ∝ 1/r²), doubling r reduces force to 1/4."],
+      ["Heat","Thermal equilibrium and specific heat capacity.","What happens when two objects are in thermal equilibrium?",["Heat stops existing","Their masses become equal","Net heat transfer between them is zero","Their specific heat capacities are equal"],2,"At thermal equilibrium, both objects share the same temperature so net heat transfer is zero."]
+    ],
+    5:[
+      ["Force and Motion II","Resultant force, resolution of forces, and elasticity.","Hooke's law states that extension of a spring is directly proportional to:",["Applied force within the elastic limit","Spring mass","Cross-sectional area","Temperature"],0,"F = kx holds provided the elastic limit is not exceeded."],
+      ["Pressure","Pressure in liquids, gases, and Pascal's/Archimedes' principles.","Which principle explains how a hydraulic jack lifts a heavy car?",["Bernoulli's principle","Pascal's principle","Archimedes' principle","Hooke's law"],1,"Pascal's principle states pressure applied to an enclosed fluid is transmitted uniformly."],
+      ["Electricity","Current, potential difference, resistance, and power.","Which formula correctly represents Ohm's law?",["P = IV","V = IR","E = mc²","F = ma"],1,"Ohm's law relates voltage (V), current (I), and resistance (R) via V = IR."],
+      ["Electromagnetism","Magnetic fields, Fleming's rules, and transformers.","A step-up transformer increases voltage because:",["Ns > Np","Np > Ns","It uses direct current","The core is made of plastic"],0,"A step-up transformer has more turns on the secondary coil (Ns) than the primary coil (Np)."]
+    ]
+  },
+  chemistry: {
+    4:[
+      ["Matter and the Atomic Structure","Atoms, isotopes, and electron arrangement.","Which subatomic particle determines the atomic number (proton number) of an element?",["Neutron","Proton","Electron","Positron"],1,"The proton number uniquely identifies an element."],
+      ["The Mole Concept, Chemical Formulae and Equations","Relative atomic mass and mole calculations.","What is the value of Avogadro's constant?",["6.02 × 10²³ mol⁻¹","3.00 × 10⁸ m s⁻¹","9.81 m s⁻²","1.60 × 10⁻¹⁹ C"],0,"One mole contains 6.02 × 10²³ elementary entities."],
+      ["The Periodic Table of Elements","Groups, periods, and trends.","Group 18 elements are chemically unreactive because they have:",["7 valence electrons","Stable duplet or octet electron arrangements","High melting points","Metallic bonding"],1,"Filled outer shells make noble gases very stable."],
+      ["Chemical Bonds","Ionic and covalent bonding.","Which bond is formed when electrons are transferred from a metal to a non-metal?",["Covalent bond","Ionic bond","Hydrogen bond","Metallic bond"],1,"Transfer of electrons forms oppositely charged ions attracted by electrostatic force."]
+    ],
+    5:[
+      ["Redox Equilibrium","Oxidation, reduction, and electrochemical cells.","In terms of electron transfer, oxidation is defined as:",["Gain of electrons","Loss of electrons","Gain of protons","Loss of neutrons"],1,"OIL RIG: Oxidation Is Loss of electrons, Reduction Is Gain."],
+      ["Carbon Compound","Homologous series of alkanes, alkenes, alcohols, and carboxylic acids.","Which functional group is found in all alkenes?",["-OH","-COOH","C=C double bond","-COO-"],2,"Alkenes are unsaturated hydrocarbons containing a carbon-carbon double bond."],
+      ["Thermochemistry","Exothermic and endothermic reactions.","In an exothermic reaction, the temperature of the surroundings:",["Increases","Decreases","Stays constant","Drops to zero"],0,"Exothermic reactions release heat energy to the surroundings."],
+      ["Polymer","Natural and synthetic polymers.","What is the monomer used to make polythene (polyethylene)?",["Propene","Ethene","Chloroethene","Styrene"],1,"Ethene monomers undergo addition polymerisation to form polythene."]
+    ]
+  },
+  history: {
+    2:[
+      ["Kerajaan Alam Melayu","Ciri-ciri dan kemasyhuran kerajaan awal di Alam Melayu.","Which kingdom was famous for its maritime power in the Strait of Malacca?",["Srivijaya","Funan","Majapahit","Angkor"],0,"Srivijaya controlled key maritime trade routes along the Strait of Malacca."],
+      ["Kesultanan Melayu Melaka","Pengasasan dan sistem pentadbiran Melaka.","Who was the founder of the Malacca Sultanate?",["Parameswara","Tun Perak","Hang Tuah","Sultan Mahmud Shah"],0,"Parameswara founded Melaka around 1400 CE."]
+    ],
+    3:[
+      ["Kedatangan Kuasa Barat","Faktor kedatangan kuasa Barat ke Tanah Melayu.","Which European power captured Melaka in 1511?",["British","Dutch","Portuguese","French"],2,"The Portuguese led by Afonso de Albuquerque captured Melaka in 1511."],
+      ["Pentadbiran Negeri-negeri Melayu Bersekutu","Sistem Residen dan Perjanjian Pangkor.","The Pangkor Treaty was signed in which year?",["1824","1874","1909","1948"],1,"The Pangkor Treaty of 1874 marked the start of the British Resident system in Perak."]
+    ],
+    4:[
+      ["Warisan Negara Bangsa","Sistem pemerintahan tradisional dan ciri negara bangsa.","Which document serves as the basis of Melaka's governance in the past?",["Hukum Kanun Melaka","Magna Carta","Perlembagaan Persekutuan","Perjanjian London"],0,"Hukum Kanun Melaka and Undang-Undang Laut Melaka were the main written laws."],
+      ["Kebangkitan Nasionalisme","Gerakan nasionalisme di Tanah Melayu.","Which movement aimed to liberate Malaya from Japanese rule during WWII?",["Kesatuan Melayu Muda","MPAJA","UMNO","PKMM"],1,"MPAJA (Malayan People's Anti-Japanese Army) resisted the Japanese occupation."]
+    ],
+    5:[
+      ["Kedaulatan Negara","Ciri-ciri negara berdaulat.","Which of the following is NOT a core feature of a sovereign nation?",["Government","Defined borders","Dependence on foreign laws","Citizens"],2,"A sovereign nation makes and enforces its own laws independently."],
+      ["Perlembagaan Persekutuan","Sejarah dan kepentingan Perlembagaan Malaysia.","When did the Federation of Malaya achieve independence (Merdeka)?",["31 August 1957","16 September 1963","1 February 1948","9 August 1965"],0,"Merdeka was proclaimed on 31 August 1957."]
+    ]
+  },
+  math: {
+    1:[
+      ["Rational Numbers","Integers, fractions, and decimals.","Calculate: (-8) + 15 - 3",["4","10","-10","-4"],0,"-8 + 15 = 7; 7 - 3 = 4."],
+      ["Linear Equations","Solving single-variable linear equations.","Solve for x: 2x + 5 = 13",["3","4","5","9"],1,"2x = 8, so x = 4."]
+    ],
+    2:[
+      ["Polygons","Interior and exterior angles of polygons.","What is the sum of interior angles of a pentagon (5 sides)?",["360°","540°","720°","180°"],1,"(n - 2) × 180° = (5 - 2) × 180° = 540°."],
+      ["Factorisation and Algebraic Fractions","Expanding and factorising algebraic expressions.","Factorise completely: x² - 9",["(x - 3)(x - 3)","(x + 3)(x - 3)","(x + 9)(x - 1)","x(x - 9)"],1,"Difference of two squares: a² - b² = (a + b)(a - b)."]
+    ],
+    3:[
+      ["Indices","Laws of indices.","Simplify: 2³ × 2⁴",["2⁷","2¹²","4⁷","2¹"],0,"When multiplying with the same base, add the indices: 3 + 4 = 7."],
+      ["Trigonometric Ratios","Sine, cosine, and tangent in right-angled triangles.","In a right-angled triangle, sin θ equals:",["Adjacent / Hypotenuse","Opposite / Hypotenuse","Opposite / Adjacent","Hypotenuse / Opposite"],1,"SOH CAH TOA: Sin = Opposite / Hypotenuse."]
+    ],
+    4:[
+      ["Quadratic Functions and Equations","Factorising and solving quadratic equations.","Find the roots of x² - 5x + 6 = 0",["2 and 3","-2 and -3","1 and 6","-1 and -6"],0,"(x - 2)(x - 3) = 0 gives x = 2 or x = 3."],
+      ["Sets","Union, intersection, and complement of sets.","If A = {1, 2, 3} and B = {2, 3, 4}, what is A ∩ B?",["{1, 2, 3, 4}","{2, 3}","{1, 4}","∅"],1,"Intersection (∩) contains elements common to both sets."]
+    ],
+    5:[
+      ["Variation","Direct and inverse variation.","If y varies directly as x and y = 10 when x = 2, find y when x = 5.",["20","25","15","50"],1,"y = kx → 10 = 2k → k = 5. When x = 5, y = 5(5) = 25."],
+      ["Matrices","Addition, subtraction, and multiplication of matrices.","What is the order of a matrix with 2 rows and 3 columns?",["3 × 2","2 × 3","6 × 1","1 × 6"],1,"Matrix order is always written as (rows × columns)."]
+    ]
+  },
+  science: {
+    2:[
+      ["Biodiversity","Classification of organisms.","Which group of vertebrates has feathers and lays hard-shelled eggs?",["Mammals","Reptiles","Birds","Amphibians"],2,"Birds are warm-blooded vertebrates covered with feathers."],
+      ["Nutrition","Balanced diet and food classes.","Which nutrient is mainly used for growth and tissue repair?",["Carbohydrates","Proteins","Fats","Fibre"],1,"Proteins supply amino acids needed to build and repair body tissues."]
+    ],
+    3:[
+      ["Stimuli and Responses","Human nervous system and sense organs.","Which part of the human eye detects light and forms an image?",["Cornea","Iris","Retina","Pupil"],2,"The retina contains light-sensitive photoreceptor cells."],
+      ["Electricity and Magnetism","Series and parallel circuits.","In a parallel circuit, the voltage across each branch is:",["Zero","Equal to the source voltage","Divided equally","Always doubled"],1,"All parallel branches share the same potential difference as the supply."]
+    ],
+    4:[
+      ["Safety Measures in the Laboratory","Personal protective equipment and emergency procedures.","Which equipment is used to wash chemicals out of the eyes immediately?",["Fume chamber","Eyewash station","Bunsen burner","Tripod stand"],1,"An eyewash station flushes chemical splashes from the eyes safely."],
+      ["Body Coordination","Hormonal and nervous coordination.","Which gland is known as the master gland of the endocrine system?",["Thyroid","Pituitary","Pancreas","Adrenal"],1,"The pituitary gland regulates several other endocrine glands."]
+    ],
+    5:[
+      ["Microorganisms","Types and useful roles of microorganisms.","Which microorganism is used in making bread rise?",["Virus","Yeast","Protozoa","Algae"],1,"Yeast respires anaerobically to release carbon dioxide, making dough rise."],
+      ["Carbon Compounds","Organic compounds and hydrocarbons.","Which gas is produced when a hydrocarbon burns completely in excess oxygen?",["Carbon dioxide and water","Carbon monoxide only","Nitrogen","Hydrogen"],0,"Complete combustion produces CO₂ and H₂O."]
+    ]
+  }
+};
+
+const extraQuestions = {
+  "Introduction to Biology and Laboratory Rules":[["Which instrument is most suitable for measuring the volume of a small amount of liquid?",["Measuring cylinder","Thermometer","Stopwatch","Balance"],0,"A measuring cylinder is used to measure liquid volume."],["Why should a microscope be carried with two hands?",["To keep the lenses warm","To prevent it from falling","To increase magnification","To make the image brighter"],1,"Supporting the arm and base helps carry a microscope safely."]],
+  "Cell Biology and Organisation":[["Which organelle is the main site of aerobic respiration?",["Ribosome","Mitochondrion","Golgi apparatus","Vacuole"],1,"Mitochondria are the main sites of aerobic respiration."],["Which structure controls the movement of substances into and out of a cell?",["Cell wall","Nucleus","Plasma membrane","Cytoplasm"],2,"The plasma membrane is selectively permeable."]],
+  "Movement of Substances Across a Plasma Membrane":[["Diffusion is the net movement of particles from:",["Low to high concentration","High to low concentration","Low water potential to high water potential only","One cell to another using ATP"],1,"Diffusion occurs down a concentration gradient."],["Which process requires energy from ATP?",["Simple diffusion","Osmosis","Active transport","Facilitated diffusion"],2,"Active transport moves substances against a concentration gradient and requires energy."]],
+  "Metabolism and Enzymes":[["What happens to most enzymes at very high temperatures?",["They become carbohydrates","Their active sites change shape","They turn into substrates","They permanently increase reaction rate"],1,"High temperatures can denature enzymes and alter their active sites."]],
+  "Cell Division":[["How many daughter cells are normally produced at the end of meiosis?",["One","Two","Four","Eight"],2,"Meiosis normally produces four haploid daughter cells."]],
+  "Respiratory Systems in Humans and Animals":[["During inhalation, the diaphragm:",["Relaxes and domes upwards","Contracts and flattens","Stops moving","Moves into the lungs"],1,"Diaphragm contraction increases thoracic volume."]],
+  "Nutrition and Digestive System in Humans":[["Where is most digested food absorbed?",["Stomach","Small intestine","Large intestine","Oesophagus"],1,"Villi in the small intestine provide a large surface area for absorption."]],
+  "Transport in Humans and Animals":[["Which blood vessel carries blood away from the heart?",["Vein","Artery","Capillary","Venule"],1,"Arteries carry blood away from the heart."]],
+  "Inheritance":[["An organism with two identical alleles for a gene is:",["Heterozygous","Homozygous","Hybrid only","Mutated"],1,"Homozygous means the two alleles at a gene locus are the same."]],
+  "Variation":[["Which is an example of continuous variation?",["Ability to roll the tongue","Blood group","Human height","Attached or free earlobes"],2,"Height varies across a continuous range."]]
+};
+
+const DEFAULT_PASSWORDS = {
+  student: '171509TKB',
+  teacher: '0501Hegaa',
+  admin: '0501HEGAAtkb',
+  owner: '0501HEGAAtkb^'
+};
+
+function getPasswords(){ try{ return JSON.parse(localStorage.getItem('blf_pwds')) || DEFAULT_PASSWORDS; }catch(e){ return DEFAULT_PASSWORDS; } }
+function getRewards(){ try{ return JSON.parse(localStorage.getItem('blf_rewards')) || {correctXp:20,attemptXp:5,milestone:100}; }catch(e){ return {correctXp:20,attemptXp:5,milestone:100}; } }
+function getCustomRewards(){ try{ return JSON.parse(localStorage.getItem('blf_custom_rewards')) || []; }catch(e){ return []; } }
+function getCustomQs(){ try{ return JSON.parse(localStorage.getItem('blf_custom_qs')) || []; }catch(e){ return []; } }
+function getRecords(){ try{ return JSON.parse(localStorage.getItem('blf_records')) || []; }catch(e){ return []; } }
+
+function saveRecord(role, user, qText, ok, xpGain){
+  const recs = getRecords();
+  recs.unshift({role, user, subject: subjectNames[activeSubject], form, q: qText, ok, xp: xpGain, ts: new Date().toLocaleString()});
+  localStorage.setItem('blf_records', JSON.stringify(recs.slice(0, 500)));
+}
+
+let activeSubject = 'biology', form = 4, index = 0, qIndex = 0, answered = false, score = 0, attempts = 0, xp = 0, mixed = false, mixedItems = [];
+let activeStudent = '', activeRole = 'student';
+let privateTapCount = 0;
+
+function revealPrivateAccess(){
+  privateTapCount++;
+  if(privateTapCount === 3){
+    document.getElementById('teacherOption').hidden = false;
+  }
+  if(privateTapCount >= 5){
+    document.getElementById('teacherOption').hidden = false;
+    document.getElementById('privateAdminOption').hidden = false;
+    document.getElementById('privateOwnerOption').hidden = false;
+    document.getElementById('accessRole').value = 'admin';
+    updateLoginFields();
+    privateTapCount = 0;
+  }
+}
+
+function updateLoginFields(){
+  const role=document.getElementById('accessRole').value;
+  document.getElementById('studentNameWrap').style.display=role==='student'?'block':'none';
+  document.getElementById('passwordLabel').textContent =
+    role==='student'?'Student password':
+    role==='teacher'?'Teacher password':
+    role==='admin'?'Hegaa Only password':'KaiBoon Only password';
+  document.getElementById('loginError').style.display='none';
+}
+
+function enterPractice(){
+  const pwds = getPasswords();
+  const field=document.getElementById('accessPassword'),nameField=document.getElementById('studentName');
+  const entered=field.value||'',role=document.getElementById('accessRole').value;
+  const name=(nameField.value||'').trim();
+  const expected=pwds[role];
+  if(role==='student'&&!name){
+    document.getElementById('loginError').textContent='Please enter your name or nickname.';
+    document.getElementById('loginError').style.display='block';
+    nameField.focus();return;
+  }
+  if(entered!==expected){
+    document.getElementById('loginError').textContent='That password is not correct. Please try again.';
+    document.getElementById('loginError').style.display='block';
+    field.focus();return;
+  }
+  activeRole=role;
+  activeStudent=role==='student'?name:(role==='teacher'?'Teacher':role==='admin'?'Hegaa Only':'KaiBoon Only');
+  document.getElementById('welcome').style.display='none';
+  document.getElementById('helloUser').textContent = activeStudent;
+
+  const isStaff = role !== 'student';
+  const isPrivate = role === 'admin' || role === 'owner';
+  document.getElementById('staffPortal').style.display = isStaff ? 'block' : 'none';
+  document.getElementById('practiceMain').style.display = (role === 'teacher') ? 'none' : 'grid';
+  document.getElementById('teacherTools').style.display = role === 'teacher' ? 'block' : 'none';
+  document.getElementById('privateStaffTools').style.display = isPrivate ? 'block' : 'none';
+
+  if(role==='teacher'){
+    document.getElementById('staffTitle').textContent='Teacher Portal (Level 2)';
+    document.getElementById('staffRoleBadge').textContent='TEACHER';
+    document.getElementById('staffDescription').textContent='Review Level 1 student activity records only.';
+    renderRecordsTable('teacher');
+  } else if(isPrivate){
+    document.getElementById('staffTitle').textContent = role==='admin' ? 'Level 3 — Hegaa Only' : 'Level 4 — KaiBoon Only';
+    document.getElementById('staffRoleBadge').textContent = role==='admin' ? 'HEGAA ONLY' : 'KAIBOON ONLY';
+    document.getElementById('staffDescription').textContent = 'Full equal management access + full KSSM practice hub below.';
+    document.getElementById('recordsScopeNote').textContent = role==='owner'
+      ? 'As KaiBoon Only (Level 4), you can view Level 1, Level 3 (Hegaa Only), and Level 4 records.'
+      : 'As Hegaa Only (Level 3), you can view Level 1, Level 3, and Level 4 records.';
+    loadAdminInputs();
+    renderRecordsTable(role);
+  }
+  loadProgress();
+  renderFormTabs();
+  render();
+}
+
+function changeUser(){
+  document.getElementById('welcome').style.display='flex';
+  document.getElementById('accessPassword').value='';
+  document.getElementById('staffPortal').style.display='none';
+  document.getElementById('practiceMain').style.display='grid';
+  document.getElementById('accessRole').value='student';
+  updateLoginFields();
+}
+
+function progressKey(){ return 'blf_prog:' + activeRole + ':' + activeStudent.toLowerCase(); }
+function loadProgress(){
+  try{
+    const s = JSON.parse(localStorage.getItem(progressKey()) || 'null');
+    score = s ? s.score||0 : 0; attempts = s ? s.attempts||0 : 0; xp = s ? s.xp||0 : 0;
+  }catch(e){ score=0; attempts=0; xp=0; }
+  updateXpUI();
+}
+function updateXpUI(){
+  const r = getRewards();
+  const level = Math.floor(xp / r.milestone) + 1;
+  const pct = Math.min(100, Math.round((xp % r.milestone) / r.milestone * 100));
+  document.getElementById('xpVal').textContent = xp;
+  document.getElementById('headerXpBadge').textContent = xp + ' XP';
+  document.getElementById('xpFill').style.width = pct + '%';
+  const badges = ['Starter','Explorer','Scholar','KSSM Master','SPM Legend'];
+  document.getElementById('rewardBadge').textContent = badges[Math.min(level-1, badges.length-1)] + ' (Lv ' + level + ')';
+  renderUnlockedRewards();
+}
+function renderUnlockedRewards(){
+  const box = document.getElementById('unlockedRewardsBox');
+  if(!box) return;
+  const list = getCustomRewards().filter(cr => {
+    const matchRole = cr.target === 'both' || (cr.target === 'student' && activeRole === 'student') || (cr.target === 'private' && (activeRole === 'admin' || activeRole === 'owner'));
+    return matchRole && xp >= cr.xp;
+  });
+  if(!list.length){ box.innerHTML = ''; return; }
+  box.innerHTML = '<strong>Unlocked Rewards:</strong> ' + list.map(cr => `<span class="pill amber" style="margin-right:4px">★ ${escapeHtml(cr.name)} (${cr.xp} XP)</span>`).join('');
+}
+function addCustomReward(){
+  const reqXp = Math.max(1, Number(document.getElementById('crXp').value) || 0);
+  const name = (document.getElementById('crName').value || '').trim();
+  const target = document.getElementById('crTarget').value;
+  if(!name){ document.getElementById('crStatus').textContent = 'Please enter a reward name.'; return; }
+  const list = getCustomRewards();
+  list.push({id: Date.now(), xp: reqXp, name, target});
+  localStorage.setItem('blf_custom_rewards', JSON.stringify(list));
+  document.getElementById('crXp').value = '';
+  document.getElementById('crName').value = '';
+  document.getElementById('crStatus').textContent = 'Custom reward added!';
+  renderCustomRewardsAdmin();
+  renderUnlockedRewards();
+}
+function deleteCustomReward(id){
+  const list = getCustomRewards().filter(cr => cr.id !== id);
+  localStorage.setItem('blf_custom_rewards', JSON.stringify(list));
+  renderCustomRewardsAdmin();
+  renderUnlockedRewards();
+}
+function renderCustomRewardsAdmin(){
+  const box = document.getElementById('customRewardsList');
+  if(!box) return;
+  const list = getCustomRewards();
+  if(!list.length){ box.innerHTML = '<p class="small">No custom rewards created yet.</p>'; return; }
+  const label = t => t==='student'?'Level 1 Only':t==='private'?'Level 3 & 4 Only':'Both (L1 + L3/4)';
+  box.innerHTML = '<table><tr><th>XP Needed</th><th>Reward</th><th>For</th><th></th></tr>' +
+    list.map(cr => `<tr><td>${cr.xp} XP</td><td>${escapeHtml(cr.name)}</td><td>${label(cr.target)}</td><td><button class="danger" style="padding:4px 8px;font-size:12px" onclick="deleteCustomReward(${cr.id})">Delete</button></td></tr>`).join('') + '</table>';
+}
+
+function showAdminTab(id, btn){
+  document.querySelectorAll('.admin-tab').forEach(el=>el.style.display='none');
+  document.getElementById('tab-'+id).style.display='block';
+  btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderRecordsTable(viewerRole){
+  const recs = getRecords();
+  let filtered = recs;
+  if(viewerRole === 'teacher'){
+    filtered = recs.filter(r => r.role === 'student');
+  }
+  const box = document.getElementById(viewerRole === 'teacher' ? 'teacherRecordsBox' : 'adminRecordsBox');
+  if(!filtered.length){ box.innerHTML = '<p class="small">No records recorded yet on this device.</p>'; return; }
+  box.innerHTML = '<table><tr><th>Time</th><th>User</th><th>Subject</th><th>Result</th><th>XP</th></tr>' +
+    filtered.slice(0, 100).map(r => `<tr><td>${escapeHtml(r.ts)}</td><td>${escapeHtml(r.user)}</td><td>${escapeHtml(r.subject||'Bio')} F${r.form||''}</td><td>${r.ok?'Correct':'Wrong'}</td><td>+${r.xp}</td></tr>`).join('') + '</table>';
+}
+function clearAllRecords(){
+  if(confirm('Clear all local activity records?')){ localStorage.removeItem('blf_records'); renderRecordsTable(activeRole); }
+}
+function loadAdminInputs(){
+  const p = getPasswords(), r = getRewards();
+  document.getElementById('pwdStudent').value = p.student;
+  document.getElementById('pwdTeacher').value = p.teacher;
+  document.getElementById('pwdAdmin').value = p.admin;
+  document.getElementById('pwdOwner').value = p.owner;
+  document.getElementById('xpCorrectInput').value = r.correctXp;
+  document.getElementById('xpAttemptInput').value = r.attemptXp;
+  document.getElementById('xpMilestoneInput').value = r.milestone;
+  document.getElementById('setHeadline').value = document.getElementById('siteHeadline').textContent;
+  document.getElementById('setTagline').value = document.getElementById('siteTagline').textContent;
+  renderCustomRewardsAdmin();
+}
+function savePasswords(){
+  localStorage.setItem('blf_pwds', JSON.stringify({
+    student: document.getElementById('pwdStudent').value,
+    teacher: document.getElementById('pwdTeacher').value,
+    admin: document.getElementById('pwdAdmin').value,
+    owner: document.getElementById('pwdOwner').value
+  }));
+  document.getElementById('pwdStatus').textContent = 'Passwords saved in this browser.';
+}
+function saveRewardSettings(){
+  localStorage.setItem('blf_rewards', JSON.stringify({
+    correctXp: Math.max(1, Number(document.getElementById('xpCorrectInput').value)||20),
+    attemptXp: Math.max(0, Number(document.getElementById('xpAttemptInput').value)||5),
+    milestone: Math.max(10, Number(document.getElementById('xpMilestoneInput').value)||100)
+  }));
+  document.getElementById('rewardStatus').textContent = 'Reward settings saved.';
+  updateXpUI();
+}
+function saveSiteSettings(){
+  document.getElementById('siteHeadline').textContent = document.getElementById('setHeadline').value;
+  document.getElementById('siteTagline').textContent = document.getElementById('setTagline').value;
+  document.getElementById('setStatus').textContent = 'Settings updated.';
+}
+function addCustomQuestion(){
+  const qs = getCustomQs();
+  qs.push({
+    subject: document.getElementById('newQSubject').value,
+    form: Number(document.getElementById('newQForm').value),
+    tag: document.getElementById('newQTag').value || 'KSSM Practice',
+    q: document.getElementById('newQText').value,
+    opts: [document.getElementById('newOpt0').value, document.getElementById('newOpt1').value, document.getElementById('newOpt2').value, document.getElementById('newOpt3').value],
+    correct: Number(document.getElementById('newQCorrect').value),
+    why: document.getElementById('newQWhy').value || 'Added by staff.'
+  });
+  localStorage.setItem('blf_custom_qs', JSON.stringify(qs));
+  document.getElementById('customQStatus').textContent = 'Question saved! It now appears in Mixed practice.';
+}
+
+function questionsFor(chapter){
+  const base={q:chapter[2],opts:chapter[3],correct:chapter[4],why:chapter[5],tag:'KSSM Practice'};
+  const extras=(extraQuestions[chapter[0]]||[]).map(x=>({q:x[0],opts:x[1],correct:x[2],why:x[3],tag:'KSSM Practice'}));
+  return [base,...extras];
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function renderFormTabs(){
+  const forms = Object.keys(subjectsData[activeSubject]).map(Number).sort((a,b)=>a-b);
+  if(!forms.includes(form)) form = forms[0];
+  document.getElementById('formTabs').innerHTML = forms.map(f =>
+    `<button class="tab ${f===form?'active':''}" onclick="setForm(${f})">Form ${f}</button>`
+  ).join('');
+}
+function setSubject(subj){
+  activeSubject = subj;
+  mixed = false;
+  index = 0;
+  qIndex = 0;
+  renderFormTabs();
+  render();
+}
+function setForm(f){
+  mixed = false;
+  form = f;
+  index = 0;
+  qIndex = 0;
+  renderFormTabs();
+  render();
+}
+function render(){
+  const data = subjectsData[activeSubject];
+  const arr = mixed ? mixedItems : data[form];
+  const item = arr[index];
+  const qs = mixed ? null : questionsFor(item);
+  const q = mixed ? item : qs[qIndex];
+  const sName = subjectNames[activeSubject].toUpperCase();
+  document.getElementById('formLabel').textContent = mixed ? sName + ' · MIXED PRACTICE' : sName + ' · FORM ' + form;
+  document.getElementById('sourceTag').textContent = q.tag || 'KSSM Practice';
+  document.getElementById('lessonTitle').textContent = mixed ? item.chapter : item[0];
+  document.getElementById('lessonDesc').textContent = mixed ? 'Questions drawn from all forms of ' + subjectNames[activeSubject] + ' and custom staff additions.' : item[1];
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('count').textContent = mixed ? 'Mixed question ' + (index+1) + ' of ' + arr.length : 'Question ' + (qIndex+1) + ' of ' + qs.length + ' · Chapter ' + (index+1) + ' of ' + arr.length;
+  document.getElementById('score').textContent = score + ' / ' + attempts;
+  document.getElementById('bar').style.width = ((index+1)/arr.length*100) + '%';
+  document.getElementById('options').innerHTML = q.opts.map((o,i)=>`<button type="button" class="option" onclick="choose(${i})">${String.fromCharCode(65+i)}. ${escapeHtml(o)}</button>`).join('');
+  document.getElementById('feedback').innerHTML = '';
+  answered = false;
+  document.getElementById('lessons').innerHTML = mixed
+    ? '<div class="small" style="padding:8px">Mixed practice draws from all available forms in ' + subjectNames[activeSubject] + '.</div>'
+    : arr.map((x,i)=>`<button class="lesson ${i===index?'active':''}" onclick="selectLesson(${i})"><small>LESSON ${String(i+1).padStart(2,'0')}</small>${x[0]}</button>`).join('');
+}
+function choose(n){
+  if(answered)return;answered=true;
+  const item=(mixed?mixedItems:subjectsData[activeSubject][form])[index];
+  const q=mixed?item:questionsFor(item)[qIndex];
+  const r = getRewards();
+  attempts++;const ok=n===q.correct;if(ok)score++;
+  const gained = ok ? r.correctXp : r.attemptXp;
+  xp += gained;
+  localStorage.setItem(progressKey(),JSON.stringify({score,attempts,xp,updated:new Date().toISOString()}));
+  saveRecord(activeRole, activeStudent, q.q, ok, gained);
+  updateXpUI();
+  document.querySelectorAll('.option').forEach((b,i)=>{if(i===q.correct)b.classList.add('correct');else if(i===n)b.classList.add('wrong');});
+  document.getElementById('score').textContent=score+' / '+attempts;
+  document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'good':''}"><strong>${ok?'Correct! (+'+gained+' XP)':'Not quite. (+'+gained+' XP)'}</strong><br>${q.why}</div>`;
+}
+function nextQuestion(){
+  const arr=mixed?mixedItems:subjectsData[activeSubject][form];
+  if(mixed){index=(index+1)%arr.length;}else{const qs=questionsFor(arr[index]);if(qIndex+1<qs.length){qIndex++;}else{index=(index+1)%arr.length;qIndex=0;}}
+  render();
+}
+function resetQuestion(){render();}
+function selectLesson(i){if(mixed)return;index=i;qIndex=0;render();}
+function startMixed(){
+  mixed=true;index=0;qIndex=0;
+  const data = subjectsData[activeSubject];
+  const custom = getCustomQs().filter(c => !c.subject || c.subject === activeSubject).map(c=>({...c,chapter:'Custom Staff Question'}));
+  const allChapters = Object.values(data).flat();
+  mixedItems=[...custom, ...allChapters.flatMap(ch=>questionsFor(ch).map(q=>({...q,chapter:ch[0]})))];
+  render();
+}
+function exportMyProgress(){
+  const payload={app:'BioLatih Friends',version:15,student:activeStudent,role:activeRole,score,attempts,xp,updated:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='BioLatih-progress-'+activeStudent.replace(/[^a-z0-9_-]/gi,'_')+'.json';
+  document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function importStaffProgress(event){
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const p=JSON.parse(String(reader.result||''));
+      if(p.app!=='BioLatih Friends'||typeof p.student!=='string')throw new Error('Invalid');
+      const pct=p.attempts?Math.round(p.score/p.attempts*100):0;
+      document.getElementById('staffImportSummary').innerHTML='<div class="feedback good"><strong>Progress file loaded</strong><br>Student: '+escapeHtml(p.student)+'<br>Score: '+p.score+' / '+p.attempts+' ('+pct+'%) · XP: '+(p.xp||0)+'</div>';
+    }catch(e){document.getElementById('staffImportSummary').textContent='Could not read this file.';}
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+function importProgressFile(event){
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const p=JSON.parse(String(reader.result||''));
+      if(p.app!=='BioLatih Friends')throw new Error('Invalid');
+      document.getElementById('importSummary').innerHTML='<div class="feedback good">Loaded: '+escapeHtml(p.student)+' — '+p.score+'/'+p.attempts+' (XP: '+(p.xp||0)+')</div>';
+    }catch(e){document.getElementById('importSummary').textContent='Could not read this file.';}
+    event.target.value='';
+  };
+  reader.readAsText(file);
+}
+renderFormTabs();
+render();
+</script></body></html>
